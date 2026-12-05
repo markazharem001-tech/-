@@ -7,22 +7,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #3b82f6;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --accent: #1e293b;
-      --bg-color: #f8fafc;
-      /* ضع هنا رابط الصورة المباشر أو اسم ملف الصورة المرفوع بجانب index.html */
+      /* ألوان متناسقة مع الخلفية البرتقالية والذهبية */
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-light: #fff7ed;
+      --accent: #431407;
+      --bg-color: #fffbeb;
       --bg-image: url("https://i.ibb.co/QvJ44ndy/1796504442041.jpg");
       --card-bg: rgba(255, 255, 255, 0.96);
       --text-main: #1e293b;
       --text-muted: #64748b;
-      --border-color: #cbd5e1;
+      --border-color: #fed7aa;
       --whatsapp: #25d366;
       --whatsapp-dark: #128c7e;
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
-      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 12px rgba(234, 88, 12, 0.08);
+      --shadow-lg: 0 10px 25px rgba(234, 88, 12, 0.12);
     }
 
     * {
@@ -46,13 +46,13 @@
       min-height: 100vh;
     }
 
-    /* الهيدر العلوي */
+    /* الهيدر العلوي بلون متناغم مع الخلفية */
     header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: var(--shadow-sm);
-      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(135deg, rgba(255, 247, 237, 0.94), rgba(254, 215, 170, 0.94));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 12px rgba(234, 88, 12, 0.12);
+      border-bottom: 1.5px solid #fdba74;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -78,7 +78,7 @@
     .logo-badge {
       width: 38px;
       height: 38px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, #f97316, #c2410c);
       color: white;
       border-radius: 10px;
       display: flex;
@@ -86,19 +86,20 @@
       justify-content: center;
       font-weight: 900;
       font-size: 1.2rem;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
     }
 
     .logo-text h1 {
       font-size: 1.25rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: #431407;
       line-height: 1.2;
     }
 
     .logo-text span {
       font-size: 0.75rem;
-      color: var(--text-muted);
+      color: #9a3412;
+      font-weight: 600;
       display: block;
     }
 
@@ -109,8 +110,9 @@
     }
 
     .header-wa-btn {
-      background-color: var(--primary-light);
+      background-color: #ffffff;
       color: var(--primary-dark);
+      border: 1px solid #fdba74;
       padding: 7px 12px;
       border-radius: 8px;
       text-decoration: none;
@@ -119,12 +121,14 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.2s;
     }
 
     .header-wa-btn:hover {
       background-color: var(--primary);
       color: white;
+      border-color: var(--primary);
     }
 
     /* الحاوية الرئيسية */
@@ -153,7 +157,7 @@
     .search-icon {
       position: absolute;
       right: 14px;
-      color: var(--text-muted);
+      color: var(--primary);
       pointer-events: none;
       display: flex;
     }
@@ -165,7 +169,7 @@
       border-radius: 10px;
       outline: none;
       font-size: 0.92rem;
-      background: #f8fafc;
+      background: #fffaf5;
       color: var(--text-main);
       transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
     }
@@ -173,13 +177,13 @@
     .search-input:focus {
       border-color: var(--primary);
       background: var(--card-bg);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
     }
 
     .clear-search {
       position: absolute;
       left: 12px;
-      background: #94a3b8;
+      background: #fb923c;
       color: white;
       border: none;
       width: 20px;
@@ -209,13 +213,14 @@
     .section-title {
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: #431407;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 5px 13px;
       border-radius: 10px;
+      border: 1px solid var(--border-color);
       box-shadow: var(--shadow-sm);
     }
 
@@ -226,8 +231,8 @@
     }
 
     .count-pill {
-      background: #e2e8f0;
-      color: var(--text-muted);
+      background: #ffedd5;
+      color: var(--primary-dark);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 2px 9px;
@@ -237,7 +242,7 @@
     .back-btn {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      color: var(--text-main);
+      color: #431407;
       padding: 7px 14px;
       border-radius: 9px;
       font-size: 0.85rem;
@@ -251,7 +256,7 @@
     }
 
     .back-btn:hover {
-      background: #f8fafc;
+      background: var(--primary-light);
       border-color: var(--primary);
       color: var(--primary);
     }
@@ -274,7 +279,7 @@
     }
 
     .price-toggle-btn:hover {
-      background: #dbeafe;
+      background: #ffedd5;
     }
 
     .price-toggle-btn.active {
@@ -326,7 +331,7 @@
       width: 100%;
       height: 125px;
       position: relative;
-      background-color: #f8fafc;
+      background-color: #fffaf5;
       overflow: hidden;
     }
 
@@ -345,7 +350,7 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(30, 41, 59, 0.82);
+      background: rgba(67, 20, 7, 0.85);
       backdrop-filter: blur(4px);
       color: white;
       font-size: 0.72rem;
@@ -359,7 +364,7 @@
       text-align: center;
       font-size: 0.95rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: #431407;
       background: var(--card-bg);
       border-top: 1px solid var(--border-color);
       flex: 1;
@@ -385,7 +390,7 @@
     .quick-cat-chip {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      color: var(--text-muted);
+      color: #7c2d12;
       padding: 6px 14px;
       border-radius: 20px;
       font-size: 0.82rem;
@@ -399,7 +404,7 @@
       background: var(--primary);
       color: white;
       border-color: var(--primary);
-      box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
     }
 
     .controls-bar {
@@ -443,7 +448,7 @@
       width: 82px;
       height: 82px;
       min-width: 82px;
-      background-color: #f8fafc;
+      background-color: #fffaf5;
       border-radius: 10px;
       overflow: hidden;
       display: flex;
@@ -465,7 +470,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #94a3b8;
+      color: #9a3412;
+      opacity: 0.6;
       font-size: 0.7rem;
       text-align: center;
       padding: 4px;
@@ -491,6 +497,7 @@
       font-weight: 700;
       color: var(--primary-dark);
       background: var(--primary-light);
+      border: 1px solid var(--border-color);
       padding: 1px 7px;
       border-radius: 5px;
       margin-bottom: 4px;
@@ -518,7 +525,7 @@
     }
 
     .product-price-tag.no-price {
-      background-color: #f8fafc;
+      background-color: #fffaf5;
       color: var(--text-muted);
       border-color: var(--border-color);
       font-weight: 600;
@@ -601,7 +608,7 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--primary-dark);
       color: white;
       border: none;
       box-shadow: var(--shadow-lg);
@@ -1041,7 +1048,6 @@
         btn.innerHTML = '💰 إظهار الأسعار';
       }
 
-      // إعادة رسم المنتجات بالقسم الحالي مع الحفاظ على نص البحث إن وجد
       const currentQuery = document.getElementById('searchInput').value.trim();
       renderProducts(currentQuery);
     }
@@ -1061,7 +1067,7 @@
         card.onclick = () => selectCategory(cat.id, cat.name);
         card.innerHTML = `
           <div class="category-img-wrap">
-            <img src="${cat.image}" class="category-img" loading="lazy" onerror="this.src='https://via.placeholder.com/300x160/f8fafc/64748b?text=${encodeURIComponent(cat.name)}'">
+            <img src="${cat.image}" class="category-img" loading="lazy" onerror="this.src='https://via.placeholder.com/300x160/fff7ed/c2410c?text=${encodeURIComponent(cat.name)}'">
             <span class="category-badge">${count} صنف</span>
           </div>
           <div class="category-name">${cat.name}</div>
