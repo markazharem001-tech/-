@@ -745,7 +745,7 @@
     let showPrices = false; // حالة إظهار أو إخفاء الأسعار
 
     // ==========================================
-    // 2. قائمة الأقسام (10 أقسام رئيسية)
+    // 2. قائمة الأقسام (11 قسم رئيسي)
     // ==========================================
     let categories = [
       { id: "01", name: "اكياس", image: "" },
@@ -757,7 +757,8 @@
       { id: "07", name: "مشمع و توابعه", image: "https://via.placeholder.com/300?text=Tablecloth" },
       { id: "08", name: "معالق+شووك", image: "https://via.placeholder.com/300?text=Cutlery" },
       { id: "09", name: "مستلزمات بيت", image: "https://via.placeholder.com/300?text=Home+Supplies" },
-      { id: "10", name: "منوعات أخرى", image: "https://via.placeholder.com/300?text=Other" }
+      { id: "10", name: "منوعات أخرى", image: "https://via.placeholder.com/300?text=Other" },
+      { id: "11", name: "مطربان +قناني", image: "https://via.placeholder.com/300?text=Jars+Bottles" }
     ];
 
     // ==========================================
@@ -1021,6 +1022,9 @@
       { id: 1052, categoryId: "9", name: "249# لمامة مجوزة هاتف", price: "", image: "", hidden: false },
       { id: 1060, categoryId: "10", name: "232# كفوف مغلف", price: "", image: "", hidden: false },
 
+      // --- قسم مطربان +قناني (11) ---
+      // أضف منتجات القسم هنا بصيغة:
+      // { id: 2001, categoryId: "11", name: "اسم المنتج", price: "", image: "", hidden: false },
     ];
 
     let activeCategory = null;
