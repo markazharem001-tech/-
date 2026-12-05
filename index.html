@@ -195,12 +195,19 @@
       align-items: center;
       margin-bottom: 16px;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .section-title {
       font-size: 1.15rem;
       font-weight: 800;
       color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-actions {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -235,6 +242,33 @@
       background: #f8fafc;
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    /* زر إظهار وإخفاء الأسعار داخل القسم */
+    .price-toggle-btn {
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .price-toggle-btn:hover {
+      background: #dbeafe;
+    }
+
+    .price-toggle-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary-dark);
     }
 
     /* شبكة الأقسام */
@@ -274,57 +308,6 @@
       transform: translateY(-4px);
       box-shadow: var(--shadow-lg);
       border-color: var(--primary);
-    }
-
-    /* تصميم زر إظهار/إخفاء الأسعار في آخر الأقسام */
-    .price-toggle-card {
-      background: linear-gradient(135deg, #f8fafc, #eff6ff);
-      border: 2px dashed var(--primary);
-      justify-content: center;
-      align-items: center;
-      min-height: 170px;
-      padding: 16px;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .price-toggle-card.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      border: 2px solid var(--primary-dark);
-      color: white;
-    }
-
-    .price-toggle-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: white;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .price-toggle-text {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .price-toggle-card.active .price-toggle-text {
-      color: white;
-    }
-
-    .price-toggle-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .price-toggle-card.active .price-toggle-sub {
-      color: rgba(255, 255, 255, 0.85);
     }
 
     .category-img-wrap {
@@ -696,9 +679,14 @@
           <span id="currentCategoryTitle">المنتجات</span>
           <span class="count-pill" id="categoryProductsCount">0</span>
         </span>
-        <button type="button" class="back-btn" onclick="goHome()">
-          <span>→</span> كل الأقسام
-        </button>
+        <div class="section-actions">
+          <button type="button" id="togglePricesBtn" class="price-toggle-btn" onclick="togglePrices()">
+            💰 إظهار الأسعار
+          </button>
+          <button type="button" class="back-btn" onclick="goHome()">
+            <span>→</span> كل الأقسام
+          </button>
+        </div>
       </div>
 
       <!-- شريط التنقل السريع بين الأقسام -->
@@ -1028,19 +1016,25 @@
       return products.filter(p => p.categoryId === catId && p.hidden !== true).length;
     }
 
-    // تبديل حالة إظهار وإخفاء الأسعار
+    // تبديل حالة إظهار وإخفاء الأسعار داخل القسم
     function togglePrices() {
       showPrices = !showPrices;
-      renderCategories(); // تحديث شكل الزر
+      const btn = document.getElementById('togglePricesBtn');
       
-      // تحديث نتائج البحث الشامل إذا كان المستخدم يبحث حالياً
-      const globalQuery = document.getElementById('globalSearchInput').value.trim();
-      if (globalQuery.length > 0) {
-        handleGlobalSearch();
+      if (showPrices) {
+        btn.classList.add('active');
+        btn.innerHTML = '🙈 إخفاء الأسعار';
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '💰 إظهار الأسعار';
       }
+
+      // إعادة رسم المنتجات بالقسم الحالي مع الحفاظ على نص البحث إن وجد
+      const currentQuery = document.getElementById('searchInput').value.trim();
+      renderProducts(currentQuery);
     }
 
-    // رسم الأقسام في الرئيسية + زر الأسعار في الآخر
+    // رسم الأقسام في الرئيسية
     function renderCategories() {
       const grid = document.getElementById('categoriesGrid');
       grid.innerHTML = '';
@@ -1062,17 +1056,6 @@
         `;
         grid.appendChild(card);
       });
-
-      // إضافة زر إظهار/إخفاء الأسعار كآخر عنصر في شبكة الأقسام
-      const toggleBtnCard = document.createElement('div');
-      toggleBtnCard.className = `category-card price-toggle-card ${showPrices ? 'active' : ''}`;
-      toggleBtnCard.onclick = togglePrices;
-      toggleBtnCard.innerHTML = `
-        <div class="price-toggle-icon">${showPrices ? '🙈' : '💰'}</div>
-        <div class="price-toggle-text">${showPrices ? 'إخفاء الأسعار' : 'إظهار الأسعار'}</div>
-        <div class="price-toggle-sub">${showPrices ? 'اضغط لإخفاء أسعار المنتجات' : 'اضغط لعرض أسعار المنتجات'}</div>
-      `;
-      grid.appendChild(toggleBtnCard);
     }
 
     // رسم شريط التنقل السريع بين الأقسام
