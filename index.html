@@ -713,3 +713,574 @@
           <button type="button" id="clearLocalSearch" class="clear-search" onclick="clearLocalSearch()">✕</button>
         </div>
       </div>
+
+      <div class="products-list" id="productsGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- نافذة تكبير الصورة -->
+  <div id="imageModal" class="image-modal hidden" onclick="closeImageModal()">
+    <button type="button" class="close-modal-btn" onclick="closeImageModal()">✕</button>
+    <img id="modalImage" src="" alt="صورة المنتج" onclick="event.stopPropagation()">
+    <div id="modalCaption" class="image-modal-caption"></div>
+  </div>
+
+  <!-- زر الصعود للأعلى -->
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="العودة للأعلى">↑</button>
+
+  <script>
+    // ==========================================
+    // 1. الإعدادات الأساسية
+    // ==========================================
+    const WHATSAPP_NUMBER = "963997371320";
+    let showPrices = false; // حالة إظهار أو إخفاء الأسعار
+
+    // ==========================================
+    // 2. قائمة الأقسام (10 أقسام رئيسية)
+    // ==========================================
+    let categories = [
+      { id: "01", name: "اكياس", image: "" },
+      { id: "02", name: "علب بلاستيك", image: "https://via.placeholder.com/300?text=Plastic+Boxes" },
+      { id: "03", name: "فلين", image: "https://via.placeholder.com/300?text=Foam" },
+      { id: "04", name: "كاسات كرتون+بلاستيك", image: "https://i.ibb.co/9HmgbDYc/MV-MG-20261025-121022.jpg" },
+      { id: "05", name: "ورق جميع انواعه", image: "https://via.placeholder.com/300?text=Paper" },
+      { id: "06", name: "لاصق", image: "https://via.placeholder.com/300?text=Tape" },
+      { id: "07", name: "مشمع و توابعه", image: "https://via.placeholder.com/300?text=Tablecloth" },
+      { id: "08", name: "معالق+شووك", image: "https://via.placeholder.com/300?text=Cutlery" },
+      { id: "09", name: "مستلزمات بيت", image: "https://via.placeholder.com/300?text=Home+Supplies" },
+      { id: "10", name: "منوعات أخرى", image: "https://via.placeholder.com/300?text=Other" }
+    ];
+
+    // ==========================================
+    // 3. قائمة المنتجات مرتبة حسب الأقسام
+    // (أضف السعر داخل خانة price لكل منتج)
+    // ==========================================
+    let products = [
+      // --- قسم الأكياس (01) ---
+      { id: 3, categoryId: "01", name: "20# اكياس شيال نورس", price: "1.85DL", image: "https://i.ibb.co/99SHh9vZ/MV-MG-20261025-151610.jpg", hidden: false },
+      { id: 26, categoryId: "01", name: "122# اكياس زبالة ثاني", price: "18,000 ل.س", image: "", hidden: false },
+      { id: 28, categoryId: "01", name: "127# اكياس كريستال", price: "30,000 ل.س", image: "https://i.ibb.co/JwKqrdy2/MV-MG-20261025-213811.jpg", hidden: false },
+      { id: 51, categoryId: "01", name: "157# اكياس حراام 120/70", price: "", image: "", hidden: false },
+      { id: 52, categoryId: "01", name: "158# اكياس خبز", price: "", image: "", hidden: false },
+      { id: 83, categoryId: "01", name: "2# اكياس شيال سما", price: "", image: "", hidden: false },
+      { id: 84, categoryId: "01", name: "3# اكياس شفاف سما", price: "", image: "", hidden: false },
+      { id: 98, categoryId: "01", name: "22# اكياس ربطة نورس", price: "", image: "", hidden: false },
+      { id: 99, categoryId: "01", name: "23# اكياس سندويش نورس", price: "", image: "", hidden: false },
+      { id: 102, categoryId: "01", name: "26# اكياس مطبوع نورس", price: "", image: "", hidden: false },
+      { id: 103, categoryId: "01", name: "28# اكياس زبالة نورس", price: "", image: "", hidden: false },
+      { id: 106, categoryId: "01", name: "31# اكياس منقت ورد نورس", price: "", image: "", hidden: false },
+      { id: 1008, categoryId: "01", name: "303# اكياس شفاف الامان", price: "", image: "", hidden: false },
+      { id: 1009, categoryId: "01", name: "302# اكياس شفاف بهرات ك", price: "", image: "", hidden: false },
+      { id: 1016, categoryId: "01", name: "294# اكياس ربطة الغنى ك", price: "", image: "", hidden: false },
+      { id: 1017, categoryId: "01", name: "293# اكياس شفاف فروج", price: "", image: "", hidden: false },
+      { id: 1040, categoryId: "01", name: "261# اكياس مطبوع ويلكم", price: "", image: "", hidden: false },
+      { id: 1042, categoryId: "01", name: "259# اكياس مطبوع ابيض", price: "", image: "", hidden: false },
+      { id: 1048, categoryId: "01", name: "253# اكياس شفاف 70\\100", price: "", image: "", hidden: false },
+      { id: 1056, categoryId: "01", name: "245# اكياس شيال 75+95 ابيض", price: "", image: "", hidden: false },
+      { id: 1077, categoryId: "01", name: "215# اكياس شيال ابيض", price: "", image: "", hidden: false },
+
+      // --- قسم علب بلاستيك (02) ---
+      { id: 10, categoryId: "02", name: "106 علبة بطاطا", price: "", image: "", hidden: false },
+      { id: 53, categoryId: "02", name: "159# صحن بلاستيك مستطيل 101 الكا", price: "", image: "", hidden: false },
+      { id: 54, categoryId: "02", name: "160# صحن بلاستيك مستطيل 102 الكا", price: "", image: "", hidden: false },
+      { id: 55, categoryId: "02", name: "161# صحن بلاستيك مستطيل 105 الكا", price: "", image: "", hidden: false },
+      { id: 56, categoryId: "02", name: "162# صحن بلاستيك مستطيل 119 الكا", price: "", image: "", hidden: false },
+      { id: 57, categoryId: "02", name: "163# صحن بلاستيك ١٧سم 164 الكا", price: "", image: "", hidden: false },
+      { id: 58, categoryId: "02", name: "164# صحن بلاستي٢١سم 166 الكا", price: "", image: "", hidden: false },
+      { id: 71, categoryId: "02", name: "182# علبة مربع ٢كيلو+غطا", price: "", image: "", hidden: false },
+      { id: 72, categoryId: "02", name: "183# علبة 16س 800غ+غطا", price: "", image: "", hidden: false },
+      { id: 73, categoryId: "02", name: "184# علبة 16س 1000غ+غطا", price: "", image: "", hidden: false },
+      { id: 74, categoryId: "02", name: "185# علبة 133 زمزم", price: "", image: "", hidden: false },
+      { id: 75, categoryId: "02", name: "186# علبة 134 زمزم", price: "", image: "", hidden: false },
+      { id: 76, categoryId: "02", name: "187# علبة م22 زمزم ثاني", price: "", image: "", hidden: false },
+      { id: 78, categoryId: "02", name: "189# علبة كاسات 411", price: "", image: "", hidden: false },
+      { id: 85, categoryId: "02", name: "4# علبة 2 كيلو بدر", price: "", image: "", hidden: false },
+      { id: 86, categoryId: "02", name: "5# علبة 1 كيلو بدر", price: "", image: "", hidden: false },
+      { id: 87, categoryId: "02", name: "6# علبة 500غ شفاف بدر", price: "", image: "", hidden: false },
+      { id: 88, categoryId: "02", name: "7# علبة حبة رمان بدر", price: "", image: "", hidden: false },
+      { id: 89, categoryId: "02", name: "9# علبة حمص 175 بدر", price: "", image: "", hidden: false },
+      { id: 90, categoryId: "02", name: "10# علبة حمص 125غ اسود بدر", price: "", image: "", hidden: false },
+      { id: 131, categoryId: "02", name: "63# علبة بلاستيك 1000 مسح زمزم131", price: "", image: "", hidden: false },
+      { id: 132, categoryId: "02", name: "64# علبة بلاستيك 2500 عالي زمزم", price: "", image: "", hidden: false },
+      { id: 133, categoryId: "02", name: "65# علبة بلاستيك 1500 مسح زمزم", price: "", image: "", hidden: false },
+      { id: 134, categoryId: "02", name: "66# علبة بلاستيك 600 زمزم", price: "", image: "", hidden: false },
+      { id: 135, categoryId: "02", name: "67# علبة بلاستيك سرفيس رباعي 124", price: "", image: "", hidden: false },
+      { id: 136, categoryId: "02", name: "68# علبة بلاستيك 250غ زمزم", price: "", image: "", hidden: false },
+      { id: 137, categoryId: "02", name: "69# علبة بلاستيك ثلاثي وجبة زمزم", price: "", image: "", hidden: false },
+      { id: 138, categoryId: "02", name: "70# علبة بلاستيك 150غ زمزم", price: "", image: "", hidden: false },
+      { id: 139, categoryId: "02", name: "71# علبة بلاستيك ثنائ وجبة زمزم", price: "", image: "", hidden: false },
+      { id: 140, categoryId: "02", name: "72# علبة بلاستيك 500غ زمزم", price: "", image: "", hidden: false },
+      { id: 141, categoryId: "02", name: "73# علبة بلاستيك 50غ زمزم", price: "", image: "", hidden: false },
+      { id: 142, categoryId: "02", name: "74# علبة بلاستيك 1000غ 22م زمزم", price: "", image: "", hidden: false },
+      { id: 143, categoryId: "02", name: "75# علبة بلاستيك 100غ زمزم", price: "", image: "", hidden: false },
+      { id: 144, categoryId: "02", name: "76# علبة بلاستيك سرفيس ثلاثي 143 زمزم", price: "", image: "", hidden: false },
+      { id: 145, categoryId: "02", name: "77# علبة بلاستيك سرفيس ثنائ 142 زمزم", price: "", image: "", hidden: false },
+      { id: 148, categoryId: "02", name: "80# علبة حبة رمان صغيرة جوهرة", price: "", image: "", hidden: false },
+      { id: 149, categoryId: "02", name: "81# علبة بلاستيك وجبة رباعي زمزم", price: "", image: "", hidden: false },
+      { id: 150, categoryId: "02", name: "82# علبة بلاستيك 1000 عالي زمزم", price: "", image: "", hidden: false },
+      { id: 151, categoryId: "02", name: "83# علبة بلاستيك 2000 مسح زمزم", price: "", image: "", hidden: false },
+      { id: 152, categoryId: "02", name: "84# علبة بلاستيك وجبة ساده زمزم", price: "", image: "", hidden: false },
+      { id: 153, categoryId: "02", name: "85# علبة بلاستيك 80غ زمزم", price: "", image: "", hidden: false },
+      { id: 1011, categoryId: "02", name: "299# علبة صوص 80+غطا بدر", price: "", image: "", hidden: false },
+      { id: 1013, categoryId: "02", name: "297# علبة صوص 40+غطا قنواتي", price: "", image: "", hidden: false },
+      { id: 1015, categoryId: "02", name: "295# علبة كاسة 410", price: "", image: "", hidden: false },
+      { id: 1018, categoryId: "02", name: "292# علبة بلاستيك 502 قنواتي", price: "", image: "", hidden: false },
+      { id: 1019, categoryId: "02", name: "291# علبة بلاستيك 503 قنواتي", price: "", image: "", hidden: false },
+      { id: 1020, categoryId: "02", name: "290# بيدون دبية", price: "", image: "", hidden: false },
+      { id: 1021, categoryId: "02", name: "289# بيدون 25لتر ز", price: "", image: "", hidden: false },
+      { id: 1022, categoryId: "02", name: "288# بيدون 20لتر ع", price: "", image: "", hidden: false },
+      { id: 1023, categoryId: "02", name: "287# بيدون 20لتر ز", price: "", image: "", hidden: false },
+      { id: 1024, categoryId: "02", name: "286# بيدون 10لتر ز", price: "", image: "", hidden: false },
+      { id: 1025, categoryId: "02", name: "285# بيدون 5لتر ز", price: "", image: "", hidden: false },
+      { id: 1026, categoryId: "02", name: "278# اناني 1 لتر", price: "", image: "", hidden: false },
+      { id: 1027, categoryId: "02", name: "277# اناني 3 لتر", price: "", image: "", hidden: false },
+      { id: 1028, categoryId: "02", name: "276# اناني 4 لتر", price: "", image: "", hidden: false },
+      { id: 1029, categoryId: "02", name: "275# اناني 5 لتر", price: "", image: "", hidden: false },
+      { id: 1043, categoryId: "02", name: "258# مرطبان ك9", price: "", image: "", hidden: false },
+      { id: 1062, categoryId: "02", name: "230# مرطبان ك0.5", price: "", image: "", hidden: false },
+      { id: 1063, categoryId: "02", name: "229# مرطبان ك1", price: "", image: "", hidden: false },
+      { id: 1064, categoryId: "02", name: "228# مرطبان ك1.5", price: "", image: "", hidden: false },
+      { id: 1065, categoryId: "02", name: "227# مرطبان ك2", price: "", image: "", hidden: false },
+      { id: 1066, categoryId: "02", name: "226# مرطبان ك4", price: "", image: "", hidden: false },
+      { id: 1067, categoryId: "02", name: "225# مرطبان ك7", price: "", image: "", hidden: false },
+      { id: 1068, categoryId: "02", name: "224# مرطبان ك10", price: "", image: "", hidden: false },
+
+      // --- قسم الفلين (03) ---
+      { id: 1, categoryId: "03", name: "فلين مقطع", price: "", image: "https://i.ibb.co/4wRmsQRs/IMG-20261025-WA0000.jpg", hidden: false },
+      { id: 115, categoryId: "03", name: "فلين زيرو لمسات", price: "", image: "", hidden: false },
+      { id: 116, categoryId: "03", name: "فلين س1", price: "", image: "", hidden: false },
+      { id: 117, categoryId: "03", name: "فلين س2", price: "", image: "", hidden: false },
+      { id: 156, categoryId: "03", name: "فلين وجبه مقطعه", price: "", image: "", hidden: false },
+      { id: 157, categoryId: "03", name: "فلين وجبه ساده", price: "", image: "", hidden: false },
+      { id: 158, categoryId: "03", name: "فلين بيتزا وصط 32 الوصي", price: "", image: "", hidden: false },
+      { id: 1001, categoryId: "03", name: "310# فلين همبرغر مسكر الشهباء", price: "", image: "", hidden: false },
+      { id: 1002, categoryId: "03", name: "309# فلين صلطة الشهباء", price: "", image: "", hidden: false },
+      { id: 1003, categoryId: "03", name: "308# فلين بطاطا الشهباء", price: "", image: "", hidden: false },
+      { id: 1004, categoryId: "03", name: "307# فلين س1 الشهباء", price: "", image: "", hidden: false },
+      { id: 1005, categoryId: "03", name: "306# فلين زيرو شهباء", price: "", image: "", hidden: false },
+      { id: 1037, categoryId: "03", name: "266# فلين صحن مربع شهباء ص", price: "", image: "", hidden: false },
+      { id: 1059, categoryId: "03", name: "233# فلين همبرغر مسكر", price: "", image: "", hidden: false },
+      { id: 1080, categoryId: "03", name: "203# فلين صحن ميني زيرو اويس", price: "", image: "", hidden: false },
+      { id: 1081, categoryId: "03", name: "202# فلين صحن فول اويس", price: "", image: "", hidden: false },
+      { id: 1082, categoryId: "03", name: "201# فلين صحن مربع الزهير ج", price: "", image: "", hidden: false },
+      { id: 1083, categoryId: "03", name: "200# فلين صحن مربع الزهير ص", price: "", image: "", hidden: false },
+      { id: 1084, categoryId: "03", name: "199# فلين بيتزا ص 24 اويس", price: "", image: "", hidden: false },
+      { id: 1085, categoryId: "03", name: "198# فلين بيتزا و 32 اويس", price: "", image: "", hidden: false },
+      { id: 1086, categoryId: "03", name: "197# فلين بيتزا ك 38 اويس", price: "", image: "", hidden: false },
+
+      // --- قسم كاسات كرتون+بلاستيك (04) ---
+      { id: 61, categoryId: "04", name: "167# كاسات 100مل بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 66, categoryId: "04", name: "177# كاسات 16 كوكتيل بلاستيك", price: "", image: "", hidden: false },
+      { id: 67, categoryId: "04", name: "178# كاسات 14 كوكتيل بلاستيك", price: "", image: "", hidden: false },
+      { id: 91, categoryId: "04", name: "11# كاسات 150 مل بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 92, categoryId: "04", name: "12# كاسات 200 مل بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 93, categoryId: "04", name: "13# كاسات 300 مل بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 123, categoryId: "04", name: "53# كاسات كرتون 9 ملون", price: "", image: "", hidden: false },
+      { id: 124, categoryId: "04", name: "55# كاسات كرتون 2.5", price: "", image: "", hidden: false },
+      { id: 125, categoryId: "04", name: "56# كاسات كرتون 9 اسود", price: "", image: "", hidden: false },
+      { id: 126, categoryId: "04", name: "57# كاسات كرتون 9 دهبي", price: "", image: "", hidden: false },
+      { id: 127, categoryId: "04", name: "58# كاسات كرتون 6.5 ملون", price: "", image: "", hidden: false },
+      { id: 128, categoryId: "04", name: "59# كاسات كرتون 6.5 اسود", price: "", image: "", hidden: false },
+      { id: 129, categoryId: "04", name: "60# كاسات كرتون اندومي 16", price: "", image: "", hidden: false },
+      { id: 130, categoryId: "04", name: "62# كاسات كرتون 12", price: "", image: "", hidden: false },
+      { id: 154, categoryId: "04", name: "87# كاسات كرتون 4 ملون", price: "", image: "", hidden: false },
+      { id: 1014, categoryId: "04", name: "296# كاسات 150 مل بلاستيك الكا", price: "", image: "", hidden: false },
+      { id: 1036, categoryId: "04", name: "267# كاسات 80 مل بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 1041, categoryId: "04", name: "260# كاسات كرتون 12 اندومي+غطا", price: "", image: "", hidden: false },
+      { id: 1044, categoryId: "04", name: "257# كاسات طنجرة", price: "", image: "", hidden: false },
+      { id: 1045, categoryId: "04", name: "256# كاسات 300 مل+ بلاستيك بدر +غطة", price: "", image: "", hidden: false },
+      { id: 1046, categoryId: "04", name: "255# كاسات 250 مل بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 1079, categoryId: "04", name: "208# كاسات كرتون 12+غطا", price: "", image: "", hidden: false },
+
+      // --- قسم ورق جميع انواعه (05) ---
+      { id: 23, categoryId: "05", name: "119# رول ورق سادة", price: "", image: "", hidden: false },
+      { id: 24, categoryId: "05", name: "120# اكياس ورق", price: "", image: "", hidden: false },
+      { id: 25, categoryId: "05", name: "121# ورق سندويش", price: "", image: "", hidden: false },
+      { id: 27, categoryId: "05", name: "126# صحن كرتون اويس", price: "", image: "", hidden: false },
+      { id: 29, categoryId: "05", name: "128# صحن ورق اويس", price: "", image: "", hidden: false },
+      { id: 80, categoryId: "05", name: "192# ورق نايلون الشهبا", price: "", image: "", hidden: false },
+      { id: 94, categoryId: "05", name: "14# صحن 22سم بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 95, categoryId: "05", name: "15# صحن 17سم بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 118, categoryId: "05", name: "48# قصدير منزلي", price: "", image: "", hidden: false },
+      { id: 119, categoryId: "05", name: "49# صحن كرتون مدور وش 1", price: "", image: "", hidden: false },
+      { id: 120, categoryId: "05", name: "50# صحن كرتون مدور وش 2", price: "", image: "", hidden: false },
+      { id: 121, categoryId: "05", name: "51# صحن كرتون مربع وش 1", price: "", image: "", hidden: false },
+      { id: 122, categoryId: "05", name: "52# صحن كرتون مربع وش 2", price: "", image: "", hidden: false },
+      { id: 147, categoryId: "05", name: "79# ورق زبده point", price: "", image: "", hidden: false },
+      { id: 1006, categoryId: "05", name: "305# رول ورق بطبوع", price: "", image: "", hidden: false },
+      { id: 1007, categoryId: "05", name: "304# صحن كرتون نابلسية برج", price: "", image: "", hidden: false },
+      { id: 1010, categoryId: "05", name: "301# قصدير سميك", price: "", image: "", hidden: false },
+      { id: 1012, categoryId: "05", name: "298# ورق نايلون دمشقية", price: "", image: "", hidden: false },
+      { id: 1047, categoryId: "05", name: "254# كرتونة حلو ص", price: "", image: "", hidden: false },
+      { id: 1057, categoryId: "05", name: "244# ورق سندويش مزهر", price: "", image: "", hidden: false },
+      { id: 1078, categoryId: "05", name: "214# صحن ورق عادي", price: "", image: "", hidden: false },
+
+      // --- قسم اللاصق (06) ---
+      { id: 4, categoryId: "06", name: "100# لاصق بنى", price: "", image: "", hidden: false },
+      { id: 5, categoryId: "06", name: "101# لاصق ابيض", price: "", image: "", hidden: false },
+      { id: 6, categoryId: "06", name: "102# لاصق ورق", price: "", image: "", hidden: false },
+      { id: 7, categoryId: "06", name: "103# لاصق دبل شبك", price: "", image: "", hidden: false },
+      { id: 8, categoryId: "06", name: "104# لاصق دبل سادا", price: "", image: "", hidden: false },
+      { id: 9, categoryId: "06", name: "105# لاصق مدرسة", price: "", image: "", hidden: false },
+      { id: 15, categoryId: "06", name: "111# لاصق طيارة", price: "", image: "", hidden: false },
+      { id: 17, categoryId: "06", name: "113# لاصق عرض", price: "", image: "", hidden: false },
+      { id: 18, categoryId: "06", name: "114# لاصق شرشطرن ملون", price: "", image: "", hidden: false },
+      { id: 69, categoryId: "06", name: "180# لاصق صوبيا فضي", price: "", image: "", hidden: false },
+      { id: 70, categoryId: "06", name: "181# لاصق صوبيا اسود", price: "", image: "", hidden: false },
+      { id: 81, categoryId: "06", name: "194# لاصق مدرسة ص", price: "", image: "", hidden: false },
+      { id: 82, categoryId: "06", name: "195# لاصق لل ابواب", price: "", image: "", hidden: false },
+      { id: 155, categoryId: "06", name: "88# لاسق دلفين 40", price: "", image: "", hidden: false },
+      { id: 159, categoryId: "06", name: "95# لاسق اضدير", price: "", image: "", hidden: false },
+      { id: 1075, categoryId: "06", name: "217# رول لاسق بلور", price: "", image: "", hidden: false },
+      { id: 1076, categoryId: "06", name: "216# رول لاسق باب 10\\60", price: "", image: "", hidden: false },
+    
+      // --- قسم مشمع و توابعه (07) ---
+      { id: 35, categoryId: "07", name: "134# رول توب ليزري", price: "", image: "", hidden: false },
+      { id: 36, categoryId: "07", name: "135# مشمع تاني", price: "", image: "", hidden: false },
+      { id: 37, categoryId: "07", name: "136# مشمع اول", price: "", image: "", hidden: false },
+      { id: 38, categoryId: "07", name: "137# 140/90 جلد مزغرف", price: "", image: "", hidden: false },
+      { id: 39, categoryId: "07", name: "138# جلد مدور صغير", price: "", image: "", hidden: false },
+      { id: 40, categoryId: "07", name: "139# رول دالتن مجلتن", price: "", image: "", hidden: false },
+      { id: 41, categoryId: "07", name: "140# مربع ليزري جلد 140/140", price: "", image: "", hidden: false },
+      { id: 42, categoryId: "07", name: "141# رول طويل ليزري سادة", price: "", image: "", hidden: false },
+      { id: 43, categoryId: "07", name: "142# رول طويل كريستال", price: "", image: "", hidden: false },
+      { id: 44, categoryId: "07", name: "143# رول طويل ليزري ملون", price: "", image: "", hidden: false },
+      { id: 45, categoryId: "07", name: "144# مفرش صواني", price: "", image: "", hidden: false },
+      { id: 46, categoryId: "07", name: "145# رول طويل مرخم", price: "", image: "", hidden: false },
+      { id: 49, categoryId: "07", name: "154# رول نايلون مطري ٢م", price: "", image: "", hidden: false },
+      { id: 50, categoryId: "07", name: "155# رول نايلون مطري ٥م", price: "", image: "", hidden: false },
+      { id: 100, categoryId: "07", name: "24# رول نورس مفارش صفرة", price: "", image: "", hidden: false },
+      { id: 101, categoryId: "07", name: "25# رول نورس زبالة نص كيلو", price: "", image: "", hidden: false },
+      { id: 104, categoryId: "07", name: "29# رول نورس نص كيلو مفارش صفرة", price: "", image: "", hidden: false },
+      { id: 146, categoryId: "07", name: "78# مفارش صفرة elite", price: "", image: "", hidden: false },
+      { id: 1039, categoryId: "07", name: "263# رول مفارش صفرة الجميل", price: "", image: "", hidden: false },
+      
+      // --- قسم معالق+شووك (08) ---
+      { id: 109, categoryId: "08", name: "36# معالق شفاف", price: "", image: "", hidden: false },
+      { id: 110, categoryId: "08", name: "38# شوواك", price: "", image: "", hidden: false },
+      { id: 111, categoryId: "08", name: "40# معالق اسود", price: "", image: "", hidden: false },
+      { id: 112, categoryId: "08", name: "42# شواك اسود", price: "", image: "", hidden: false },
+      { id: 113, categoryId: "08", name: "43# عود تحريك خشب", price: "", image: "", hidden: false },
+
+      // --- قسم مستلزمات بيت (09) ---
+      { id: 11, categoryId: "09", name: "107# ملاقط غسيل بلاستيك طيارة", price: "", image: "", hidden: false },
+      { id: 12, categoryId: "09", name: "108# ملاقط غسيل خشب طيارة", price: "", image: "", hidden: false },
+      { id: 21, categoryId: "09", name: "117# كفوف جلي ماليزي", price: "", image: "", hidden: false },
+      { id: 30, categoryId: "09", name: "129# مسكات كف", price: "", image: "", hidden: false },
+      { id: 31, categoryId: "09", name: "130# مسكات بشكير", price: "", image: "", hidden: false },
+      { id: 32, categoryId: "09", name: "131# مريول مطببع", price: "", image: "", hidden: false },
+      { id: 33, categoryId: "09", name: "132# رف براد", price: "", image: "", hidden: false },
+      { id: 48, categoryId: "09", name: "146# مريول بشكير", price: "", image: "", hidden: false },
+      { id: 59, categoryId: "09", name: "165# مساحه قطن ريم", price: "", image: "", hidden: false },
+      { id: 1030, categoryId: "09", name: "274# مساحة فيلتا مفردة", price: "", image: "", hidden: false },
+      { id: 1031, categoryId: "09", name: "273# مساحة فيلتا ثلاثي", price: "", image: "", hidden: false },
+      { id: 1032, categoryId: "09", name: "272# التيكو", price: "", image: "", hidden: false },
+      { id: 1033, categoryId: "09", name: "271# مساحة قطن صيني", price: "", image: "", hidden: false },
+      { id: 1049, categoryId: "09", name: "252# سكينة شامي", price: "", image: "", hidden: false },
+      { id: 1053, categoryId: "09", name: "248# تعلوقه اسيل كريستال", price: "", image: "", hidden: false },
+      { id: 1054, categoryId: "09", name: "247# تعلوقه اسيل بروبلين", price: "", image: "", hidden: false },
+      { id: 1055, categoryId: "09", name: "246# تعلوقه عاروس", price: "", image: "", hidden: false },
+      { id: 1058, categoryId: "09", name: "238# مريول مطبع ثاني", price: "", image: "", hidden: false },
+      { id: 1069, categoryId: "09", name: "223# دعسة طقم مطبخ", price: "", image: "", hidden: false },
+      { id: 1070, categoryId: "09", name: "222# دعسة كاوشوك خفيف", price: "", image: "", hidden: false },
+      { id: 1071, categoryId: "09", name: "221# دعسة سيليكون", price: "", image: "", hidden: false },
+      { id: 1072, categoryId: "09", name: "220# برادي حمام", price: "", image: "", hidden: false },
+      { id: 1073, categoryId: "09", name: "219# دعسة مصري ك", price: "", image: "", hidden: false },
+      { id: 1074, categoryId: "09", name: "218# دعسة مصري ص", price: "", image: "", hidden: false },
+ 
+      // --- قسم منوعات أخرى (10) ---
+      { id: 13, categoryId: "10", name: "109# شريط ترطيبط ملون", price: "", image: "", hidden: false },
+      { id: 14, categoryId: "10", name: "110# جلي X Lكفوف", price: "", image: "", hidden: false },
+      { id: 20, categoryId: "10", name: "116# اعواد شيش خشب", price: "", image: "", hidden: false },
+      { id: 60, categoryId: "10", name: "166# رول زبالة ثاني", price: "", image: "", hidden: false },
+      { id: 62, categoryId: "10", name: "173# اكياس شفاف بهارات", price: "", image: "", hidden: false },
+      { id: 63, categoryId: "10", name: "174# رول كاشير", price: "", image: "", hidden: false },
+      { id: 64, categoryId: "10", name: "175# حبال ربط ص", price: "", image: "", hidden: false },
+      { id: 65, categoryId: "10", name: "176# حبال ربط ك", price: "", image: "", hidden: false },
+      { id: 77, categoryId: "10", name: "188# كفوف شفافة", price: "", image: "", hidden: false },
+      { id: 79, categoryId: "10", name: "190# اكياس الخلاص", price: "", image: "", hidden: false },
+      { id: 96, categoryId: "10", name: "16# شلمون 6م شفاف بدر", price: "", image: "", hidden: false },
+      { id: 97, categoryId: "10", name: "17# شلمون كوكتيل 8مل طويل ملونبدر", price: "", image: "", hidden: false },
+      { id: 105, categoryId: "10", name: "30# رول الحلاق زباله", price: "", image: "", hidden: false },
+      { id: 107, categoryId: "10", name: "32# ستريش", price: "", image: "", hidden: false },
+      { id: 108, categoryId: "10", name: "33# كفوف اسود", price: "", image: "", hidden: false },
+      { id: 114, categoryId: "10", name: "44# كلينك", price: "", image: "", hidden: false },
+      { id: 1034, categoryId: "10", name: "270# شلمون قصير", price: "", image: "", hidden: false },
+      { id: 1035, categoryId: "10", name: "269# شلمون مغلف", price: "", image: "", hidden: false },
+      { id: 1038, categoryId: "10", name: "265# اعواد خشب اسنان ص", price: "", image: "", hidden: false },
+      { id: 1050, categoryId: "10", name: "251# لمامة فردي", price: "", image: "", hidden: false },
+      { id: 1051, categoryId: "10", name: "250# لمامة مجوزة تركي", price: "", image: "", hidden: false },
+      { id: 1052, categoryId: "10", name: "249# لمامة مجوزة هاتف", price: "", image: "", hidden: false },
+      { id: 1060, categoryId: "10", name: "232# كفوف مغلف", price: "", image: "", hidden: false },
+      { id: 1061, categoryId: "10", name: "232# كفوف مغلف", price: "", image: "", hidden: false }
+    ];
+
+    let activeCategory = null;
+
+    // خريطة أسماء الأقسام للوصول السريع
+    const categoryMap = {};
+    categories.forEach(c => categoryMap[c.id] = c.name);
+
+    // حساب عدد المنتجات الظاهرة لكل قسم
+    function getCategoryCount(catId) {
+      return products.filter(p => p.categoryId === catId && p.hidden !== true).length;
+    }
+
+    // تبديل حالة إظهار وإخفاء الأسعار داخل القسم
+    function togglePrices() {
+      showPrices = !showPrices;
+      const btn = document.getElementById('togglePricesBtn');
+      
+      if (showPrices) {
+        btn.classList.add('active');
+        btn.innerHTML = '🙈 إخفاء الأسعار';
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '💰 إظهار الأسعار';
+      }
+
+      // إعادة رسم المنتجات بالقسم الحالي مع الحفاظ على نص البحث إن وجد
+      const currentQuery = document.getElementById('searchInput').value.trim();
+      renderProducts(currentQuery);
+    }
+
+    // رسم الأقسام في الرئيسية
+    function renderCategories() {
+      const grid = document.getElementById('categoriesGrid');
+      grid.innerHTML = '';
+
+      const totalVisible = products.filter(p => p.hidden !== true).length;
+      document.getElementById('totalProductsBadge').textContent = `${totalVisible} صنف`;
+
+      categories.forEach(cat => {
+        const count = getCategoryCount(cat.id);
+        const card = document.createElement('div');
+        card.className = 'category-card';
+        card.onclick = () => selectCategory(cat.id, cat.name);
+        card.innerHTML = `
+          <div class="category-img-wrap">
+            <img src="${cat.image}" class="category-img" loading="lazy" onerror="this.src='https://via.placeholder.com/300x160/f8fafc/64748b?text=${encodeURIComponent(cat.name)}'">
+            <span class="category-badge">${count} صنف</span>
+          </div>
+          <div class="category-name">${cat.name}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // رسم شريط التنقل السريع بين الأقسام
+    function renderQuickCategoriesBar() {
+      const bar = document.getElementById('quickCatsBar');
+      bar.innerHTML = '';
+      categories.forEach(cat => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'quick-cat-chip' + (cat.id === activeCategory ? ' active' : '');
+        chip.textContent = cat.name;
+        chip.onclick = () => selectCategory(cat.id, cat.name, false);
+        bar.appendChild(chip);
+
+        if (cat.id === activeCategory) {
+          setTimeout(() => chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }), 50);
+        }
+      });
+    }
+
+    // اختيار قسم معين
+    function selectCategory(catId, catName, pushHistory = true) {
+      activeCategory = catId;
+      document.getElementById('currentCategoryTitle').textContent = catName;
+      document.getElementById('categoriesView').classList.add('hidden');
+      document.getElementById('productsView').classList.remove('hidden');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearLocalSearch').classList.remove('visible');
+
+      renderQuickCategoriesBar();
+      renderProducts();
+      window.scrollTo(0, 0);
+
+      if (pushHistory) {
+        history.pushState({ view: 'products', category: catId, name: catName }, '', '');
+      }
+    }
+
+    // العودة للرئيسية
+    function showCategories() {
+      activeCategory = null;
+      document.getElementById('productsView').classList.add('hidden');
+      document.getElementById('categoriesView').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      clearGlobalSearch();
+      showCategories();
+      history.pushState({ view: 'home' }, '', '');
+    }
+
+    window.onpopstate = function(event) {
+      if (event.state && event.state.view === 'products') {
+        selectCategory(event.state.category, event.state.name, false);
+      } else {
+        showCategories();
+      }
+    };
+
+    // بناء بطاقة منتج
+    function createProductCard(p, showCategoryTag = false) {
+      const catName = categoryMap[p.categoryId] || '';
+      const msg = encodeURIComponent(`السلام عليكم مركز حارم، استفسار عن توفر وسعر المنتج:
+- الصنف: ${p.name}${catName ? `
+- القسم: ${catName}` : ''}`);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      const hasImage = p.image && p.image.trim() !== '';
+      const safeTitle = p.name.replace(/'/g, "\\'");
+      const imgHtml = hasImage
+        ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onclick="openImageModal('${p.image}', '${safeTitle}')" onerror="this.parentElement.innerHTML='<div class=\'no-img-placeholder\'>بدون صورة</div>'">`
+        : `<div class="no-img-placeholder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>بدون صورة</div>`;
+
+      // إظهار السعر فقط إذا كان الزر مفعّل
+      let priceHtml = '';
+      if (showPrices) {
+        const hasPrice = p.price && p.price.trim() !== '';
+        priceHtml = hasPrice
+          ? `<div class="product-price-tag">السعر: ${p.price}</div>`
+          : `<div class="product-price-tag no-price">السعر غير محدد</div>`;
+      }
+
+      card.innerHTML = `
+        <div class="img-container" ${!hasImage ? 'style="cursor:default;"' : ''}>
+          ${imgHtml}
+        </div>
+        <div class="product-details">
+          <div class="info-area">
+            ${showCategoryTag && catName ? `<span class="product-cat-tag">${catName}</span>` : ''}
+            <div class="product-title">${p.name}</div>
+            ${priceHtml}
+          </div>
+          <div class="action-area">
+            <a href="${waUrl}" target="_blank" class="whatsapp-btn">
+              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              استفسار
+            </a>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    // رسم المنتجات داخل القسم المختار
+    function renderProducts(searchQuery = '') {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+
+      let list = products.filter(p => p.categoryId === activeCategory && p.hidden !== true);
+
+      if (searchQuery) {
+        list = list.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+      }
+
+      document.getElementById('categoryProductsCount').textContent = `${list.length} صنف`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty-state">لا توجد منتجات مطابقة لبحثك في هذا القسم حالياً.</div>';
+        return;
+      }
+
+      list.forEach(p => {
+        grid.appendChild(createProductCard(p, false));
+      });
+    }
+
+    // فلترة البحث داخل القسم
+    function filterProducts() {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearLocalSearch');
+      const query = input.value.trim();
+
+      if (query.length > 0) {
+        clearBtn.classList.add('visible');
+      } else {
+        clearBtn.classList.remove('visible');
+      }
+
+      renderProducts(query);
+    }
+
+    function clearLocalSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearLocalSearch').classList.remove('visible');
+      renderProducts('');
+    }
+
+    // البحث الشامل في كل الأقسام
+    function handleGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      const clearBtn = document.getElementById('clearGlobalSearch');
+      const resultsSection = document.getElementById('globalSearchResultsSection');
+      const categoriesSection = document.getElementById('categoriesMainSection');
+      const resultsGrid = document.getElementById('globalResultsGrid');
+      const query = input.value.trim();
+
+      if (query.length > 0) {
+        clearBtn.classList.add('visible');
+        categoriesSection.classList.add('hidden');
+        resultsSection.classList.remove('hidden');
+
+        const matches = products.filter(p => p.hidden !== true && p.name.toLowerCase().includes(query.toLowerCase()));
+        document.getElementById('globalResultsCount').textContent = `${matches.length} صنف`;
+        resultsGrid.innerHTML = '';
+
+        if (matches.length === 0) {
+          resultsGrid.innerHTML = '<div class="empty-state">لم يتم العثور على أي منتج بهذا الاسم في جميع الأقسام.</div>';
+        } else {
+          matches.forEach(p => {
+            resultsGrid.appendChild(createProductCard(p, true));
+          });
+        }
+      } else {
+        clearBtn.classList.remove('visible');
+        resultsSection.classList.add('hidden');
+        categoriesSection.classList.remove('hidden');
+      }
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('clearGlobalSearch').classList.remove('visible');
+      document.getElementById('globalSearchResultsSection').classList.add('hidden');
+      document.getElementById('categoriesMainSection').classList.remove('hidden');
+    }
+
+    // نافذة تكبير الصورة
+    function openImageModal(src, title) {
+      document.getElementById('modalImage').src = src;
+      document.getElementById('modalCaption').textContent = title;
+      document.getElementById('imageModal').classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+      document.getElementById('modalImage').src = '';
+    }
+
+    // إظهار زر الصعود للأعلى عند التمرير
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+
+    history.replaceState({ view: 'home' }, '', '');
+    renderCategories();
+  </script>
+</body>
+</html>
