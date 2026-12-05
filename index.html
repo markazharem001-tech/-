@@ -826,12 +826,12 @@
   <!-- نافذة كلمة مرور الأسعار -->
   <div id="passwordModal" class="password-modal hidden" onclick="closePasswordModal()">
     <div class="password-box" onclick="event.stopPropagation()">
-      <h3>🔒 قفل إظهار الأسعار</h3>
+      <h3>🔒</h3>
       <p>أدخل كلمة المرور لعرض أسعار المنتجات</p>
       <input type="password" id="pricePasswordInput" class="password-input" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') verifyPricePassword()">
       <div id="passwordError" class="password-error"></div>
       <div class="password-actions">
-        <button type="button" class="password-submit" onclick="verifyPricePassword()">فتح الأسعار</button>
+        <button type="button" class="password-submit" onclick="verifyPricePassword()">فتح</button>
         <button type="button" class="password-cancel" onclick="closePasswordModal()">إلغاء</button>
       </div>
     </div>
@@ -852,7 +852,7 @@
     // 1. الإعدادات الأساسية
     // ==========================================
     const WHATSAPP_NUMBER = "963997371320";
-    const PRICE_PASSWORD = "1234"; // غيّر كلمة المرور من هنا
+    const PRICE_PASSWORD = "1950"; // غيّر كلمة المرور من هنا
     let showPrices = false; // حالة إظهار أو إخفاء الأسعار (تُقفل تلقائياً عند الإخفاء)
 
     // ==========================================
@@ -1154,7 +1154,7 @@
         btn.innerHTML = '🙈 إخفاء الأسعار';
       } else {
         btn.classList.remove('active');
-        btn.innerHTML = '🔒 إظهار الأسعار';
+        btn.innerHTML = '🔒';
       }
     }
 
