@@ -356,6 +356,10 @@
       box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
     }
 
+    .controls-bar {
+      margin-bottom: 14px;
+    }
+
     /* قائمة المنتجات */
     .products-list {
       display: flex;
@@ -682,7 +686,7 @@
     // ==========================================
     let products = [
       // --- قسم الفلين (03) ---
-      { id: 1, categoryId: "03", name: "فلين مقطع", image: "https://i.ibb.co/4wRmsQRs/IMG-20261025-WA0000.jpg", hidden: false }, 
+      { id: 1, categoryId: "03", name: "فلين مقطع", image: "https://i.ibb.co/4wRmsQRs/IMG-20261025-WA0000.jpg", hidden: false },
       { id: 115, categoryId: "03", name: "فلين زيرو لمسات", image: "", hidden: false },
       { id: 116, categoryId: "03", name: "فلين س1", image: "", hidden: false },
       { id: 117, categoryId: "03", name: "فلين س2", image: "", hidden: false },
@@ -691,7 +695,7 @@
       { id: 158, categoryId: "03", name: "فلين بيتزا وصط 32 الوصي", image: "", hidden: false },
 
       // --- قسم الأكياس (01) ---
-      { id: 3, categoryId: "01", name: "20# اكياس شيال نورس", image: "https://i.ibb.co/99SHh9vZ/MV-MG-20261025-151610.jpg" , hidden: false },
+      { id: 3, categoryId: "01", name: "20# اكياس شيال نورس", image: "https://i.ibb.co/99SHh9vZ/MV-MG-20261025-151610.jpg", hidden: false },
       { id: 26, categoryId: "01", name: "122# اكياس زبالة ثاني", image: "", hidden: false },
       { id: 28, categoryId: "01", name: "127# اكياس كريستال", image: "https://i.ibb.co/JwKqrdy2/MV-MG-20261025-213811.jpg", hidden: false },
       { id: 51, categoryId: "01", name: "157# اكياس حراام 120/70", image: "", hidden: false },
@@ -852,7 +856,231 @@
       { id: 105, categoryId: "10", name: "30# رول الحلاق زباله", image: "", hidden: false },
       { id: 107, categoryId: "10", name: "32# ستريش", image: "", hidden: false },
       { id: 108, categoryId: "10", name: "33# كفوف اسود", image: "", hidden: false },
-      { id: 114, categoryId: "10", name: "44# كلينك", image: "", hidden: false }
+      { id: 114, categoryId: "10", name: "44# كلينك", image: "", hidden: false },
+
+      // ==========================================
+      // منتجات جديدة: 20 منتج لكل قسم (01 إلى 10)
+      // ==========================================
+
+      // --- إضافات قسم الأكياس (01) - 20 منتج ---
+      { id: 1001, categoryId: "01", name: "صنف جديد اكياس 01", image: "", hidden: false },
+      { id: 1002, categoryId: "01", name: "صنف جديد اكياس 02", image: "", hidden: false },
+      { id: 1003, categoryId: "01", name: "صنف جديد اكياس 03", image: "", hidden: false },
+      { id: 1004, categoryId: "01", name: "صنف جديد اكياس 04", image: "", hidden: false },
+      { id: 1005, categoryId: "01", name: "صنف جديد اكياس 05", image: "", hidden: false },
+      { id: 1006, categoryId: "01", name: "صنف جديد اكياس 06", image: "", hidden: false },
+      { id: 1007, categoryId: "01", name: "صنف جديد اكياس 07", image: "", hidden: false },
+      { id: 1008, categoryId: "01", name: "صنف جديد اكياس 08", image: "", hidden: false },
+      { id: 1009, categoryId: "01", name: "صنف جديد اكياس 09", image: "", hidden: false },
+      { id: 1010, categoryId: "01", name: "صنف جديد اكياس 10", image: "", hidden: false },
+      { id: 1011, categoryId: "01", name: "صنف جديد اكياس 11", image: "", hidden: false },
+      { id: 1012, categoryId: "01", name: "صنف جديد اكياس 12", image: "", hidden: false },
+      { id: 1013, categoryId: "01", name: "صنف جديد اكياس 13", image: "", hidden: false },
+      { id: 1014, categoryId: "01", name: "صنف جديد اكياس 14", image: "", hidden: false },
+      { id: 1015, categoryId: "01", name: "صنف جديد اكياس 15", image: "", hidden: false },
+      { id: 1016, categoryId: "01", name: "صنف جديد اكياس 16", image: "", hidden: false },
+      { id: 1017, categoryId: "01", name: "صنف جديد اكياس 17", image: "", hidden: false },
+      { id: 1018, categoryId: "01", name: "صنف جديد اكياس 18", image: "", hidden: false },
+      { id: 1019, categoryId: "01", name: "صنف جديد اكياس 19", image: "", hidden: false },
+      { id: 1020, categoryId: "01", name: "صنف جديد اكياس 20", image: "", hidden: false },
+
+      // --- إضافات قسم علب بلاستيك (02) - 20 منتج ---
+      { id: 1021, categoryId: "02", name: "صنف جديد علب بلاستيك 01", image: "", hidden: false },
+      { id: 1022, categoryId: "02", name: "صنف جديد علب بلاستيك 02", image: "", hidden: false },
+      { id: 1023, categoryId: "02", name: "صنف جديد علب بلاستيك 03", image: "", hidden: false },
+      { id: 1024, categoryId: "02", name: "صنف جديد علب بلاستيك 04", image: "", hidden: false },
+      { id: 1025, categoryId: "02", name: "صنف جديد علب بلاستيك 05", image: "", hidden: false },
+      { id: 1026, categoryId: "02", name: "صنف جديد علب بلاستيك 06", image: "", hidden: false },
+      { id: 1027, categoryId: "02", name: "صنف جديد علب بلاستيك 07", image: "", hidden: false },
+      { id: 1028, categoryId: "02", name: "صنف جديد علب بلاستيك 08", image: "", hidden: false },
+      { id: 1029, categoryId: "02", name: "صنف جديد علب بلاستيك 09", image: "", hidden: false },
+      { id: 1030, categoryId: "02", name: "صنف جديد علب بلاستيك 10", image: "", hidden: false },
+      { id: 1031, categoryId: "02", name: "صنف جديد علب بلاستيك 11", image: "", hidden: false },
+      { id: 1032, categoryId: "02", name: "صنف جديد علب بلاستيك 12", image: "", hidden: false },
+      { id: 1033, categoryId: "02", name: "صنف جديد علب بلاستيك 13", image: "", hidden: false },
+      { id: 1034, categoryId: "02", name: "صنف جديد علب بلاستيك 14", image: "", hidden: false },
+      { id: 1035, categoryId: "02", name: "صنف جديد علب بلاستيك 15", image: "", hidden: false },
+      { id: 1036, categoryId: "02", name: "صنف جديد علب بلاستيك 16", image: "", hidden: false },
+      { id: 1037, categoryId: "02", name: "صنف جديد علب بلاستيك 17", image: "", hidden: false },
+      { id: 1038, categoryId: "02", name: "صنف جديد علب بلاستيك 18", image: "", hidden: false },
+      { id: 1039, categoryId: "02", name: "صنف جديد علب بلاستيك 19", image: "", hidden: false },
+      { id: 1040, categoryId: "02", name: "صنف جديد علب بلاستيك 20", image: "", hidden: false },
+
+      // --- إضافات قسم فلين (03) - 20 منتج ---
+      { id: 1041, categoryId: "03", name: "صنف جديد فلين 01", image: "", hidden: false },
+      { id: 1042, categoryId: "03", name: "صنف جديد فلين 02", image: "", hidden: false },
+      { id: 1043, categoryId: "03", name: "صنف جديد فلين 03", image: "", hidden: false },
+      { id: 1044, categoryId: "03", name: "صنف جديد فلين 04", image: "", hidden: false },
+      { id: 1045, categoryId: "03", name: "صنف جديد فلين 05", image: "", hidden: false },
+      { id: 1046, categoryId: "03", name: "صنف جديد فلين 06", image: "", hidden: false },
+      { id: 1047, categoryId: "03", name: "صنف جديد فلين 07", image: "", hidden: false },
+      { id: 1048, categoryId: "03", name: "صنف جديد فلين 08", image: "", hidden: false },
+      { id: 1049, categoryId: "03", name: "صنف جديد فلين 09", image: "", hidden: false },
+      { id: 1050, categoryId: "03", name: "صنف جديد فلين 10", image: "", hidden: false },
+      { id: 1051, categoryId: "03", name: "صنف جديد فلين 11", image: "", hidden: false },
+      { id: 1052, categoryId: "03", name: "صنف جديد فلين 12", image: "", hidden: false },
+      { id: 1053, categoryId: "03", name: "صنف جديد فلين 13", image: "", hidden: false },
+      { id: 1054, categoryId: "03", name: "صنف جديد فلين 14", image: "", hidden: false },
+      { id: 1055, categoryId: "03", name: "صنف جديد فلين 15", image: "", hidden: false },
+      { id: 1056, categoryId: "03", name: "صنف جديد فلين 16", image: "", hidden: false },
+      { id: 1057, categoryId: "03", name: "صنف جديد فلين 17", image: "", hidden: false },
+      { id: 1058, categoryId: "03", name: "صنف جديد فلين 18", image: "", hidden: false },
+      { id: 1059, categoryId: "03", name: "صنف جديد فلين 19", image: "", hidden: false },
+      { id: 1060, categoryId: "03", name: "صنف جديد فلين 20", image: "", hidden: false },
+
+      // --- إضافات قسم كاسات كرتون+بلاستيك (04) - 20 منتج ---
+      { id: 1061, categoryId: "04", name: "صنف جديد كاسات 01", image: "", hidden: false },
+      { id: 1062, categoryId: "04", name: "صنف جديد كاسات 02", image: "", hidden: false },
+      { id: 1063, categoryId: "04", name: "صنف جديد كاسات 03", image: "", hidden: false },
+      { id: 1064, categoryId: "04", name: "صنف جديد كاسات 04", image: "", hidden: false },
+      { id: 1065, categoryId: "04", name: "صنف جديد كاسات 05", image: "", hidden: false },
+      { id: 1066, categoryId: "04", name: "صنف جديد كاسات 06", image: "", hidden: false },
+      { id: 1067, categoryId: "04", name: "صنف جديد كاسات 07", image: "", hidden: false },
+      { id: 1068, categoryId: "04", name: "صنف جديد كاسات 08", image: "", hidden: false },
+      { id: 1069, categoryId: "04", name: "صنف جديد كاسات 09", image: "", hidden: false },
+      { id: 1070, categoryId: "04", name: "صنف جديد كاسات 10", image: "", hidden: false },
+      { id: 1071, categoryId: "04", name: "صنف جديد كاسات 11", image: "", hidden: false },
+      { id: 1072, categoryId: "04", name: "صنف جديد كاسات 12", image: "", hidden: false },
+      { id: 1073, categoryId: "04", name: "صنف جديد كاسات 13", image: "", hidden: false },
+      { id: 1074, categoryId: "04", name: "صنف جديد كاسات 14", image: "", hidden: false },
+      { id: 1075, categoryId: "04", name: "صنف جديد كاسات 15", image: "", hidden: false },
+      { id: 1076, categoryId: "04", name: "صنف جديد كاسات 16", image: "", hidden: false },
+      { id: 1077, categoryId: "04", name: "صنف جديد كاسات 17", image: "", hidden: false },
+      { id: 1078, categoryId: "04", name: "صنف جديد كاسات 18", image: "", hidden: false },
+      { id: 1079, categoryId: "04", name: "صنف جديد كاسات 19", image: "", hidden: false },
+      { id: 1080, categoryId: "04", name: "صنف جديد كاسات 20", image: "", hidden: false },
+
+      // --- إضافات قسم ورق جميع انواعه (05) - 20 منتج ---
+      { id: 1081, categoryId: "05", name: "صنف جديد ورق 01", image: "", hidden: false },
+      { id: 1082, categoryId: "05", name: "صنف جديد ورق 02", image: "", hidden: false },
+      { id: 1083, categoryId: "05", name: "صنف جديد ورق 03", image: "", hidden: false },
+      { id: 1084, categoryId: "05", name: "صنف جديد ورق 04", image: "", hidden: false },
+      { id: 1085, categoryId: "05", name: "صنف جديد ورق 05", image: "", hidden: false },
+      { id: 1086, categoryId: "05", name: "صنف جديد ورق 06", image: "", hidden: false },
+      { id: 1087, categoryId: "05", name: "صنف جديد ورق 07", image: "", hidden: false },
+      { id: 1088, categoryId: "05", name: "صنف جديد ورق 08", image: "", hidden: false },
+      { id: 1089, categoryId: "05", name: "صنف جديد ورق 09", image: "", hidden: false },
+      { id: 1090, categoryId: "05", name: "صنف جديد ورق 10", image: "", hidden: false },
+      { id: 1091, categoryId: "05", name: "صنف جديد ورق 11", image: "", hidden: false },
+      { id: 1092, categoryId: "05", name: "صنف جديد ورق 12", image: "", hidden: false },
+      { id: 1093, categoryId: "05", name: "صنف جديد ورق 13", image: "", hidden: false },
+      { id: 1094, categoryId: "05", name: "صنف جديد ورق 14", image: "", hidden: false },
+      { id: 1095, categoryId: "05", name: "صنف جديد ورق 15", image: "", hidden: false },
+      { id: 1096, categoryId: "05", name: "صنف جديد ورق 16", image: "", hidden: false },
+      { id: 1097, categoryId: "05", name: "صنف جديد ورق 17", image: "", hidden: false },
+      { id: 1098, categoryId: "05", name: "صنف جديد ورق 18", image: "", hidden: false },
+      { id: 1099, categoryId: "05", name: "صنف جديد ورق 19", image: "", hidden: false },
+      { id: 1100, categoryId: "05", name: "صنف جديد ورق 20", image: "", hidden: false },
+
+      // --- إضافات قسم لاصق (06) - 20 منتج ---
+      { id: 1101, categoryId: "06", name: "صنف جديد لاصق 01", image: "", hidden: false },
+      { id: 1102, categoryId: "06", name: "صنف جديد لاصق 02", image: "", hidden: false },
+      { id: 1103, categoryId: "06", name: "صنف جديد لاصق 03", image: "", hidden: false },
+      { id: 1104, categoryId: "06", name: "صنف جديد لاصق 04", image: "", hidden: false },
+      { id: 1105, categoryId: "06", name: "صنف جديد لاصق 05", image: "", hidden: false },
+      { id: 1106, categoryId: "06", name: "صنف جديد لاصق 06", image: "", hidden: false },
+      { id: 1107, categoryId: "06", name: "صنف جديد لاصق 07", image: "", hidden: false },
+      { id: 1108, categoryId: "06", name: "صنف جديد لاصق 08", image: "", hidden: false },
+      { id: 1109, categoryId: "06", name: "صنف جديد لاصق 09", image: "", hidden: false },
+      { id: 1110, categoryId: "06", name: "صنف جديد لاصق 10", image: "", hidden: false },
+      { id: 1111, categoryId: "06", name: "صنف جديد لاصق 11", image: "", hidden: false },
+      { id: 1112, categoryId: "06", name: "صنف جديد لاصق 12", image: "", hidden: false },
+      { id: 1113, categoryId: "06", name: "صنف جديد لاصق 13", image: "", hidden: false },
+      { id: 1114, categoryId: "06", name: "صنف جديد لاصق 14", image: "", hidden: false },
+      { id: 1115, categoryId: "06", name: "صنف جديد لاصق 15", image: "", hidden: false },
+      { id: 1116, categoryId: "06", name: "صنف جديد لاصق 16", image: "", hidden: false },
+      { id: 1117, categoryId: "06", name: "صنف جديد لاصق 17", image: "", hidden: false },
+      { id: 1118, categoryId: "06", name: "صنف جديد لاصق 18", image: "", hidden: false },
+      { id: 1119, categoryId: "06", name: "صنف جديد لاصق 19", image: "", hidden: false },
+      { id: 1120, categoryId: "06", name: "صنف جديد لاصق 20", image: "", hidden: false },
+
+      // --- إضافات قسم مشمع و توابعه (07) - 20 منتج ---
+      { id: 1121, categoryId: "07", name: "صنف جديد مشمع 01", image: "", hidden: false },
+      { id: 1122, categoryId: "07", name: "صنف جديد مشمع 02", image: "", hidden: false },
+      { id: 1123, categoryId: "07", name: "صنف جديد مشمع 03", image: "", hidden: false },
+      { id: 1124, categoryId: "07", name: "صنف جديد مشمع 04", image: "", hidden: false },
+      { id: 1125, categoryId: "07", name: "صنف جديد مشمع 05", image: "", hidden: false },
+      { id: 1126, categoryId: "07", name: "صنف جديد مشمع 06", image: "", hidden: false },
+      { id: 1127, categoryId: "07", name: "صنف جديد مشمع 07", image: "", hidden: false },
+      { id: 1128, categoryId: "07", name: "صنف جديد مشمع 08", image: "", hidden: false },
+      { id: 1129, categoryId: "07", name: "صنف جديد مشمع 09", image: "", hidden: false },
+      { id: 1130, categoryId: "07", name: "صنف جديد مشمع 10", image: "", hidden: false },
+      { id: 1131, categoryId: "07", name: "صنف جديد مشمع 11", image: "", hidden: false },
+      { id: 1132, categoryId: "07", name: "صنف جديد مشمع 12", image: "", hidden: false },
+      { id: 1133, categoryId: "07", name: "صنف جديد مشمع 13", image: "", hidden: false },
+      { id: 1134, categoryId: "07", name: "صنف جديد مشمع 14", image: "", hidden: false },
+      { id: 1135, categoryId: "07", name: "صنف جديد مشمع 15", image: "", hidden: false },
+      { id: 1136, categoryId: "07", name: "صنف جديد مشمع 16", image: "", hidden: false },
+      { id: 1137, categoryId: "07", name: "صنف جديد مشمع 17", image: "", hidden: false },
+      { id: 1138, categoryId: "07", name: "صنف جديد مشمع 18", image: "", hidden: false },
+      { id: 1139, categoryId: "07", name: "صنف جديد مشمع 19", image: "", hidden: false },
+      { id: 1140, categoryId: "07", name: "صنف جديد مشمع 20", image: "", hidden: false },
+
+      // --- إضافات قسم معالق+شووك (08) - 20 منتج ---
+      { id: 1141, categoryId: "08", name: "صنف جديد معالق وشوك 01", image: "", hidden: false },
+      { id: 1142, categoryId: "08", name: "صنف جديد معالق وشوك 02", image: "", hidden: false },
+      { id: 1143, categoryId: "08", name: "صنف جديد معالق وشوك 03", image: "", hidden: false },
+      { id: 1144, categoryId: "08", name: "صنف جديد معالق وشوك 04", image: "", hidden: false },
+      { id: 1145, categoryId: "08", name: "صنف جديد معالق وشوك 05", image: "", hidden: false },
+      { id: 1146, categoryId: "08", name: "صنف جديد معالق وشوك 06", image: "", hidden: false },
+      { id: 1147, categoryId: "08", name: "صنف جديد معالق وشوك 07", image: "", hidden: false },
+      { id: 1148, categoryId: "08", name: "صنف جديد معالق وشوك 08", image: "", hidden: false },
+      { id: 1149, categoryId: "08", name: "صنف جديد معالق وشوك 09", image: "", hidden: false },
+      { id: 1150, categoryId: "08", name: "صنف جديد معالق وشوك 10", image: "", hidden: false },
+      { id: 1151, categoryId: "08", name: "صنف جديد معالق وشوك 11", image: "", hidden: false },
+      { id: 1152, categoryId: "08", name: "صنف جديد معالق وشوك 12", image: "", hidden: false },
+      { id: 1153, categoryId: "08", name: "صنف جديد معالق وشوك 13", image: "", hidden: false },
+      { id: 1154, categoryId: "08", name: "صنف جديد معالق وشوك 14", image: "", hidden: false },
+      { id: 1155, categoryId: "08", name: "صنف جديد معالق وشوك 15", image: "", hidden: false },
+      { id: 1156, categoryId: "08", name: "صنف جديد معالق وشوك 16", image: "", hidden: false },
+      { id: 1157, categoryId: "08", name: "صنف جديد معالق وشوك 17", image: "", hidden: false },
+      { id: 1158, categoryId: "08", name: "صنف جديد معالق وشوك 18", image: "", hidden: false },
+      { id: 1159, categoryId: "08", name: "صنف جديد معالق وشوك 19", image: "", hidden: false },
+      { id: 1160, categoryId: "08", name: "صنف جديد معالق وشوك 20", image: "", hidden: false },
+
+      // --- إضافات قسم مستلزمات بيت (09) - 20 منتج ---
+      { id: 1161, categoryId: "09", name: "صنف جديد مستلزمات بيت 01", image: "", hidden: false },
+      { id: 1162, categoryId: "09", name: "صنف جديد مستلزمات بيت 02", image: "", hidden: false },
+      { id: 1163, categoryId: "09", name: "صنف جديد مستلزمات بيت 03", image: "", hidden: false },
+      { id: 1164, categoryId: "09", name: "صنف جديد مستلزمات بيت 04", image: "", hidden: false },
+      { id: 1165, categoryId: "09", name: "صنف جديد مستلزمات بيت 05", image: "", hidden: false },
+      { id: 1166, categoryId: "09", name: "صنف جديد مستلزمات بيت 06", image: "", hidden: false },
+      { id: 1167, categoryId: "09", name: "صنف جديد مستلزمات بيت 07", image: "", hidden: false },
+      { id: 1168, categoryId: "09", name: "صنف جديد مستلزمات بيت 08", image: "", hidden: false },
+      { id: 1169, categoryId: "09", name: "صنف جديد مستلزمات بيت 09", image: "", hidden: false },
+      { id: 1170, categoryId: "09", name: "صنف جديد مستلزمات بيت 10", image: "", hidden: false },
+      { id: 1171, categoryId: "09", name: "صنف جديد مستلزمات بيت 11", image: "", hidden: false },
+      { id: 1172, categoryId: "09", name: "صنف جديد مستلزمات بيت 12", image: "", hidden: false },
+      { id: 1173, categoryId: "09", name: "صنف جديد مستلزمات بيت 13", image: "", hidden: false },
+      { id: 1174, categoryId: "09", name: "صنف جديد مستلزمات بيت 14", image: "", hidden: false },
+      { id: 1175, categoryId: "09", name: "صنف جديد مستلزمات بيت 15", image: "", hidden: false },
+      { id: 1176, categoryId: "09", name: "صنف جديد مستلزمات بيت 16", image: "", hidden: false },
+      { id: 1177, categoryId: "09", name: "صنف جديد مستلزمات بيت 17", image: "", hidden: false },
+      { id: 1178, categoryId: "09", name: "صنف جديد مستلزمات بيت 18", image: "", hidden: false },
+      { id: 1179, categoryId: "09", name: "صنف جديد مستلزمات بيت 19", image: "", hidden: false },
+      { id: 1180, categoryId: "09", name: "صنف جديد مستلزمات بيت 20", image: "", hidden: false },
+
+      // --- إضافات قسم منوعات أخرى (10) - 20 منتج ---
+      { id: 1181, categoryId: "10", name: "صنف جديد منوعات 01", image: "", hidden: false },
+      { id: 1182, categoryId: "10", name: "صنف جديد منوعات 02", image: "", hidden: false },
+      { id: 1183, categoryId: "10", name: "صنف جديد منوعات 03", image: "", hidden: false },
+      { id: 1184, categoryId: "10", name: "صنف جديد منوعات 04", image: "", hidden: false },
+      { id: 1185, categoryId: "10", name: "صنف جديد منوعات 05", image: "", hidden: false },
+      { id: 1186, categoryId: "10", name: "صنف جديد منوعات 06", image: "", hidden: false },
+      { id: 1187, categoryId: "10", name: "صنف جديد منوعات 07", image: "", hidden: false },
+      { id: 1188, categoryId: "10", name: "صنف جديد منوعات 08", image: "", hidden: false },
+      { id: 1189, categoryId: "10", name: "صنف جديد منوعات 09", image: "", hidden: false },
+      { id: 1190, categoryId: "10", name: "صنف جديد منوعات 10", image: "", hidden: false },
+      { id: 1191, categoryId: "10", name: "صنف جديد منوعات 11", image: "", hidden: false },
+      { id: 1192, categoryId: "10", name: "صنف جديد منوعات 12", image: "", hidden: false },
+      { id: 1193, categoryId: "10", name: "صنف جديد منوعات 13", image: "", hidden: false },
+      { id: 1194, categoryId: "10", name: "صنف جديد منوعات 14", image: "", hidden: false },
+      { id: 1195, categoryId: "10", name: "صنف جديد منوعات 15", image: "", hidden: false },
+      { id: 1196, categoryId: "10", name: "صنف جديد منوعات 16", image: "", hidden: false },
+      { id: 1197, categoryId: "10", name: "صنف جديد منوعات 17", image: "", hidden: false },
+      { id: 1198, categoryId: "10", name: "صنف جديد منوعات 18", image: "", hidden: false },
+      { id: 1199, categoryId: "10", name: "صنف جديد منوعات 19", image: "", hidden: false },
+      { id: 1200, categoryId: "10", name: "صنف جديد منوعات 20", image: "", hidden: false }
     ];
 
     let activeCategory = null;
@@ -960,8 +1188,9 @@
       card.className = 'product-card';
 
       const hasImage = p.image && p.image.trim() !== '';
+      const safeTitle = p.name.replace(/'/g, "\\'");
       const imgHtml = hasImage
-        ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onclick="openImageModal('${p.image}', '${p.name.replace(/'/g, "\'")}')" onerror="this.parentElement.innerHTML='<div class=\'no-img-placeholder\'>بدون صورة</div>'">`
+        ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onclick="openImageModal('${p.image}', '${safeTitle}')" onerror="this.parentElement.innerHTML='<div class=\'no-img-placeholder\'>بدون صورة</div>'">`
         : `<div class="no-img-placeholder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>بدون صورة</div>`;
 
       card.innerHTML = `
