@@ -228,6 +228,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .count-pill {
@@ -286,6 +287,122 @@
       background: var(--primary);
       color: white;
       border-color: var(--primary-dark);
+    }
+
+    .lock-prices-btn {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .lock-prices-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    /* نافذة قفل كلمة المرور */
+    .password-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .password-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      padding: 22px 20px;
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .password-box h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .password-box p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      background: #fffaf5;
+      margin-bottom: 10px;
+    }
+
+    .password-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    }
+
+    .password-error {
+      color: #dc2626;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .password-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .password-submit {
+      flex: 1;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .password-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .password-cancel {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
     /* شبكة الأقسام */
@@ -700,7 +817,10 @@
         </span>
         <div class="section-actions">
           <button type="button" id="togglePricesBtn" class="price-toggle-btn" onclick="togglePrices()">
-            💰 إظهار الأسعار
+            🔒 إظهار الأسعار
+          </button>
+          <button type="button" id="lockPricesBtn" class="lock-prices-btn hidden" onclick="lockPricesAgain()" title="قفل الأسعار برمز المرور">
+            🔐 قفل
           </button>
           <button type="button" class="back-btn" onclick="goHome()">
             <span>→</span> كل الأقسام
@@ -727,6 +847,20 @@
 
   </div>
 
+  <!-- نافذة كلمة مرور الأسعار -->
+  <div id="passwordModal" class="password-modal hidden" onclick="closePasswordModal()">
+    <div class="password-box" onclick="event.stopPropagation()">
+      <h3>🔒 قفل إظهار الأسعار</h3>
+      <p>أدخل كلمة المرور لعرض أسعار المنتجات</p>
+      <input type="password" id="pricePasswordInput" class="password-input" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') verifyPricePassword()">
+      <div id="passwordError" class="password-error"></div>
+      <div class="password-actions">
+        <button type="button" class="password-submit" onclick="verifyPricePassword()">فتح الأسعار</button>
+        <button type="button" class="password-cancel" onclick="closePasswordModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <!-- نافذة تكبير الصورة -->
   <div id="imageModal" class="image-modal hidden" onclick="closeImageModal()">
     <button type="button" class="close-modal-btn" onclick="closeImageModal()">✕</button>
@@ -742,6 +876,8 @@
     // 1. الإعدادات الأساسية
     // ==========================================
     const WHATSAPP_NUMBER = "963997371320";
+    const PRICE_PASSWORD = "1234"; // غيّر كلمة المرور من هنا
+    let isPriceUnlocked = false; // هل تم فتح القفل بكلمة المرور
     let showPrices = false; // حالة إظهار أو إخفاء الأسعار
 
     // ==========================================
@@ -1035,18 +1171,79 @@
       return products.filter(p => p.categoryId === catId && p.hidden !== true).length;
     }
 
-    // تبديل حالة إظهار وإخفاء الأسعار داخل القسم
-    function togglePrices() {
-      showPrices = !showPrices;
+    // تحديث شكل أزرار الأسعار والقفل
+    function updatePriceButtonsUI() {
       const btn = document.getElementById('togglePricesBtn');
-      
+      const lockBtn = document.getElementById('lockPricesBtn');
+
       if (showPrices) {
         btn.classList.add('active');
         btn.innerHTML = '🙈 إخفاء الأسعار';
       } else {
         btn.classList.remove('active');
-        btn.innerHTML = '💰 إظهار الأسعار';
+        btn.innerHTML = isPriceUnlocked ? '💰 إظهار الأسعار' : '🔒 إظهار الأسعار';
       }
+
+      if (isPriceUnlocked) {
+        lockBtn.classList.remove('hidden');
+      } else {
+        lockBtn.classList.add('hidden');
+      }
+    }
+
+    // فتح نافذة كلمة المرور
+    function openPasswordModal() {
+      const modal = document.getElementById('passwordModal');
+      const input = document.getElementById('pricePasswordInput');
+      const err = document.getElementById('passwordError');
+      err.textContent = '';
+      input.value = '';
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    // إغلاق نافذة كلمة المرور
+    function closePasswordModal() {
+      document.getElementById('passwordModal').classList.add('hidden');
+      document.getElementById('passwordError').textContent = '';
+    }
+
+    // التحقق من كلمة المرور
+    function verifyPricePassword() {
+      const input = document.getElementById('pricePasswordInput');
+      const err = document.getElementById('passwordError');
+
+      if (input.value === PRICE_PASSWORD) {
+        isPriceUnlocked = true;
+        showPrices = true;
+        closePasswordModal();
+        updatePriceButtonsUI();
+        const currentQuery = document.getElementById('searchInput').value.trim();
+        renderProducts(currentQuery);
+      } else {
+        err.textContent = 'كلمة المرور غير صحيحة';
+        input.focus();
+      }
+    }
+
+    // قفل الأسعار مجدداً بكلمة المرور
+    function lockPricesAgain() {
+      isPriceUnlocked = false;
+      showPrices = false;
+      updatePriceButtonsUI();
+      const currentQuery = document.getElementById('searchInput').value.trim();
+      renderProducts(currentQuery);
+    }
+
+    // تبديل حالة إظهار وإخفاء الأسعار داخل القسم
+    function togglePrices() {
+      if (!showPrices && !isPriceUnlocked) {
+        openPasswordModal();
+        return;
+      }
+
+      showPrices = !showPrices;
+      updatePriceButtonsUI();
 
       const currentQuery = document.getElementById('searchInput').value.trim();
       renderProducts(currentQuery);
@@ -1103,6 +1300,7 @@
       document.getElementById('searchInput').value = '';
       document.getElementById('clearLocalSearch').classList.remove('visible');
 
+      updatePriceButtonsUI();
       renderQuickCategoriesBar();
       renderProducts();
       window.scrollTo(0, 0);
@@ -1151,9 +1349,9 @@
         ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onclick="openImageModal('${p.image}', '${safeTitle}')" onerror="this.parentElement.innerHTML='<div class=\'no-img-placeholder\'>بدون صورة</div>'">`
         : `<div class="no-img-placeholder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>بدون صورة</div>`;
 
-      // إظهار السعر فقط إذا كان الزر مفعّل
+      // إظهار السعر فقط إذا كان الزر مفعّل والقفل مفتوح
       let priceHtml = '';
-      if (showPrices) {
+      if (showPrices && isPriceUnlocked) {
         const hasPrice = p.price && p.price.trim() !== '';
         priceHtml = hasPrice
           ? `<div class="product-price-tag">السعر: ${p.price}</div>`
