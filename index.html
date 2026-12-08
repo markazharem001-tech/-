@@ -53,7 +53,7 @@
       }
     }
 
-    /* الهيدر العلوي الثابت بلون متناغم مع الخلفية */
+    /* الهيدر العلوي مع إمكانية الاختفاء عند النزول في المنتجات */
     header {
       background: linear-gradient(135deg, rgba(255, 247, 237, 0.96), rgba(254, 215, 170, 0.96));
       backdrop-filter: blur(12px);
@@ -67,6 +67,13 @@
       width: 100%;
       z-index: 200;
       padding: 12px 16px;
+      transition: transform 0.28s ease, opacity 0.25s ease;
+    }
+
+    header.header-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .header-container {
@@ -761,7 +768,7 @@
 <body>
 
   <!-- الهيدر -->
-  <header>
+  <header id="mainHeader">
     <div class="header-container">
       <div class="logo-area" onclick="goHome()">
         <div class="logo-badge">ح</div>
@@ -1165,10 +1172,21 @@
     let activeCategoryName = null;
     let isLightboxOpen = false;
     let ignoreNextPopstate = false;
+    let lastScrollY = window.scrollY;
 
     // خريطة أسماء الأقسام للوصول السريع
     const categoryMap = {};
     categories.forEach(c => categoryMap[c.id] = c.name);
+
+    // إظهار أو إخفاء اللافتة العلوية
+    function setHeaderHidden(hidden) {
+      const header = document.getElementById('mainHeader');
+      if (hidden) {
+        header.classList.add('header-hidden');
+      } else {
+        header.classList.remove('header-hidden');
+      }
+    }
 
     // حساب عدد المنتجات الظاهرة لكل قسم
     function getCategoryCount(catId) {
@@ -1281,6 +1299,7 @@
     function selectCategory(catId, catName, pushHistory = true) {
       activeCategory = catId;
       activeCategoryName = catName;
+      setHeaderHidden(false);
       document.getElementById('currentCategoryTitle').textContent = catName;
       document.getElementById('categoriesView').classList.add('hidden');
       document.getElementById('productsView').classList.remove('hidden');
@@ -1291,6 +1310,7 @@
       renderQuickCategoriesBar();
       renderProducts();
       window.scrollTo(0, 0);
+      lastScrollY = 0;
 
       if (pushHistory) {
         history.pushState({ view: 'products', category: catId, name: catName }, '', '');
@@ -1301,9 +1321,11 @@
     function showCategories() {
       activeCategory = null;
       activeCategoryName = null;
+      setHeaderHidden(false);
       document.getElementById('productsView').classList.add('hidden');
       document.getElementById('categoriesView').classList.remove('hidden');
       window.scrollTo(0, 0);
+      lastScrollY = 0;
     }
 
     function goHome() {
@@ -1495,15 +1517,31 @@
       }
     }
 
-    // إظهار زر الصعود للأعلى عند التمرير
+    // إظهار زر الصعود للأعلى وإخفاء/إظهار اللافتة العلوية عند التمرير داخل المنتجات
     window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
       const btn = document.getElementById('scrollTopBtn');
-      if (window.scrollY > 300) {
+
+      if (currentScrollY > 300) {
         btn.classList.add('visible');
       } else {
         btn.classList.remove('visible');
       }
-    });
+
+      if (activeCategory !== null && !isLightboxOpen) {
+        if (currentScrollY <= 40) {
+          setHeaderHidden(false);
+        } else if (currentScrollY > lastScrollY + 8 && currentScrollY > 110) {
+          setHeaderHidden(true);
+        } else if (currentScrollY < lastScrollY - 8) {
+          setHeaderHidden(false);
+        }
+      } else {
+        setHeaderHidden(false);
+      }
+
+      lastScrollY = Math.max(0, currentScrollY);
+    }, { passive: true });
 
     history.replaceState({ view: 'home' }, '', '');
     renderCategories();
