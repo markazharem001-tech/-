@@ -41,22 +41,32 @@
       background-repeat: no-repeat;
       background-attachment: fixed;
       color: var(--text-main);
+      padding-top: 86px;
       padding-bottom: 60px;
       line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* الهيدر العلوي بلون متناغم مع الخلفية */
+    @media (max-width: 639px) {
+      body {
+        padding-top: 112px;
+      }
+    }
+
+    /* الهيدر العلوي الثابت بلون متناغم مع الخلفية */
     header {
-      background: linear-gradient(135deg, rgba(255, 247, 237, 0.94), rgba(254, 215, 170, 0.94));
+      background: linear-gradient(135deg, rgba(255, 247, 237, 0.96), rgba(254, 215, 170, 0.96));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 2px 12px rgba(234, 88, 12, 0.12);
+      box-shadow: 0 2px 12px rgba(234, 88, 12, 0.14);
       border-bottom: 1.5px solid #fdba74;
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      padding: 14px 16px;
+      right: 0;
+      left: 0;
+      width: 100%;
+      z-index: 200;
+      padding: 12px 16px;
     }
 
     .header-container {
@@ -65,7 +75,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -1152,6 +1162,9 @@
     ];
 
     let activeCategory = null;
+    let activeCategoryName = null;
+    let isLightboxOpen = false;
+    let ignoreNextPopstate = false;
 
     // خريطة أسماء الأقسام للوصول السريع
     const categoryMap = {};
@@ -1267,6 +1280,7 @@
     // اختيار قسم معين
     function selectCategory(catId, catName, pushHistory = true) {
       activeCategory = catId;
+      activeCategoryName = catName;
       document.getElementById('currentCategoryTitle').textContent = catName;
       document.getElementById('categoriesView').classList.add('hidden');
       document.getElementById('productsView').classList.remove('hidden');
@@ -1286,18 +1300,32 @@
     // العودة للرئيسية
     function showCategories() {
       activeCategory = null;
+      activeCategoryName = null;
       document.getElementById('productsView').classList.add('hidden');
       document.getElementById('categoriesView').classList.remove('hidden');
       window.scrollTo(0, 0);
     }
 
     function goHome() {
+      if (isLightboxOpen) {
+        hideImageModalUI();
+      }
       clearGlobalSearch();
       showCategories();
       history.pushState({ view: 'home' }, '', '');
     }
 
     window.onpopstate = function(event) {
+      if (ignoreNextPopstate) {
+        ignoreNextPopstate = false;
+        return;
+      }
+
+      if (isLightboxOpen) {
+        hideImageModalUI();
+        return;
+      }
+
       if (event.state && event.state.view === 'products') {
         selectCategory(event.state.category, event.state.name, false);
       } else {
@@ -1436,15 +1464,35 @@
     }
 
     // نافذة تكبير الصورة
+    function hideImageModalUI() {
+      isLightboxOpen = false;
+      document.getElementById('imageModal').classList.add('hidden');
+      document.getElementById('modalImage').src = '';
+    }
+
     function openImageModal(src, title) {
+      isLightboxOpen = true;
       document.getElementById('modalImage').src = src;
       document.getElementById('modalCaption').textContent = title;
       document.getElementById('imageModal').classList.remove('hidden');
+      history.pushState(
+        {
+          view: 'lightbox',
+          category: activeCategory,
+          name: activeCategoryName
+        },
+        '',
+        ''
+      );
     }
 
     function closeImageModal() {
-      document.getElementById('imageModal').classList.add('hidden');
-      document.getElementById('modalImage').src = '';
+      if (!isLightboxOpen) return;
+      hideImageModalUI();
+      if (history.state && history.state.view === 'lightbox') {
+        ignoreNextPopstate = true;
+        history.back();
+      }
     }
 
     // إظهار زر الصعود للأعلى عند التمرير
