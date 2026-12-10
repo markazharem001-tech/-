@@ -597,8 +597,9 @@
       align-items: center;
       justify-content: center;
       color: #9a3412;
-      opacity: 0.6;
+      opacity: 0.65;
       font-size: 0.7rem;
+      font-weight: 700;
       text-align: center;
       padding: 4px;
     }
@@ -886,8 +887,8 @@
     // 1. الإعدادات الأساسية
     // ==========================================
     const WHATSAPP_NUMBER = "963997371320";
-    const PRICE_PASSWORD = "1962"; // غيّر كلمة المرور من هنا
-    let showPrices = false; // حالة إظهار أو إخفاء الأسعار (تُقفل تلقائياً عند الإخفاء)
+    const PRICE_PASSWORD = "1962";
+    let showPrices = false;
 
     // ==========================================
     // 2. قائمة الأقسام (11 قسم رئيسي بالترتيب)
@@ -907,7 +908,7 @@
     ];
 
     // ==========================================
-    // 3. قائمة المنتجات مرتبة حسب رقم القسم ورقم المنتج
+    // 3. قائمة المنتجات بأسماء الصور المطابقة للمستودع
     // ==========================================
     let products = [
       // --- 01: اكياس ---
@@ -934,7 +935,7 @@
       { id: 1042, categoryId: "01", name: "259# اكياس مطبوع ابيض", price: "", image: "IMG-اكياس مطبوع ابيض.jpg", hidden: false },
       { id: 1040, categoryId: "01", name: "261# اكياس مطبوع ويلكم", price: "", image: "IMG-اكياس مطبوع ويلكم.jpg", hidden: false },
       { id: 1017, categoryId: "01", name: "293# اكياس شفاف فروج", price: "", image: "IMG-اكياس فرةج.jpg", hidden: false },
-      { id: 1016, categoryId: "01", name: "294# اكياس ربطة الغنى ك", price: "", image: "IMG-اكياس ربطا الغني ك.jpg", hidden: false },
+      { id: 1016, categoryId: "01", name: "294# اكياس ربطة الغنى ك", price: "", image: "IMG-اكياس ربطة الغني ك.jpg", hidden: false },
       { id: 1009, categoryId: "01", name: "302# اكياس شفاف بهرات ك", price: "", image: "IMG-اكياس بهرات ك.jpg", hidden: false },
       { id: 1008, categoryId: "01", name: "303# اكياس شفاف الامان", price: "", image: "IMG-اكياس شفاف امان.jpg", hidden: false },
       { id: 1300, categoryId: "01", name: "124# اكياس الغنى ص", price: "", image: "IMG-اكياس ربطه الغني ص.jpg", hidden: false },
@@ -946,7 +947,7 @@
       { id: 88, categoryId: "02", name: "7# علبة حبة رمان بدر", price: "", image: "IMG-حبة رمان.jpg", hidden: false },
       { id: 89, categoryId: "02", name: "9# علبة حمص 175 بدر", price: "", image: "IMG-علبة حموص ط 175.jpg", hidden: false },
       { id: 90, categoryId: "02", name: "10# علبة حمص 125غ اسود بدر", price: "", image: "IMG-علبه حموص 125.jpg", hidden: false },
-      { id: 94, categoryId: "02", name: "14# صحن 22سم بلاستيك بدر", price: "", image: "", hidden: false },
+      { id: 94, categoryId: "02", name: "14# صحن 22سم بلاستيك بدر", price: "", image: "IMG-صحن بلاستيك 22 الكا.jpg", hidden: false },
       { id: 95, categoryId: "02", name: "15# صحن 17سم بلاستيك بدر", price: "", image: "IMG-صحن بلاستيك 17 بدر.jpg", hidden: false },
       { id: 131, categoryId: "02", name: "63# علبة بلاستيك 1000 مسح زمزم131", price: "", image: "IMG-علبه 1000 مسح.jpg", hidden: false },
       { id: 132, categoryId: "02", name: "64# علبة بلاستيك 2500 عالي زمزم", price: "", image: "IMG-علبة 2500.jpg", hidden: false },
@@ -973,18 +974,18 @@
       { id: 54, categoryId: "02", name: "160# صحن بلاستيك مستطيل 102 الكا", price: "", image: "IMG-الكا 102.jpg", hidden: false },
       { id: 55, categoryId: "02", name: "161# صحن بلاستيك مستطيل 105 الكا", price: "", image: "IMG-الكا 105.jpg", hidden: false },
       { id: 56, categoryId: "02", name: "162# صحن بلاستيك مستطيل 119 الكا", price: "", image: "IMG-الكا 119.jpg", hidden: false },
-      { id: 57, categoryId: "02", name: "163# صحن بلاستيك ١٧سم 164 الكا", price: "", image: "", hidden: false },
+      { id: 57, categoryId: "02", name: "163# صحن بلاستيك ١٧سم 164 الكا", price: "", image: "IMG-صحن بلاستيك 17.jpg", hidden: false },
       { id: 58, categoryId: "02", name: "164# صحن بلاستي٢١سم 166 الكا", price: "", image: "IMG-صحن بلاستيك 21 بدر.jpg", hidden: false },
       { id: 71, categoryId: "02", name: "182# علبة مربع ٢كيلو+غطا", price: "", image: "IMG-علبة مربع 2 كيلو.jpg", hidden: false },
       { id: 72, categoryId: "02", name: "183# علبة 16س 800غ+غطا", price: "", image: "IMG-علبة 16س 800.jpg", hidden: false },
       { id: 73, categoryId: "02", name: "184# علبة 16س 1000غ+غطا", price: "", image: "IMG-علبة 16س 1000.jpg", hidden: false },
-      { id: 74, categoryId: "02", name: "185# علبة 133 زمزم", price: "", image: "", hidden: false },
+      { id: 74, categoryId: "02", name: "185# علبة 133 زمزم", price: "", image: "IMG-علبه سرفيس رباعي.jpg", hidden: false },
       { id: 75, categoryId: "02", name: "186# علبة 134 زمزم", price: "", image: "", hidden: false },
       { id: 76, categoryId: "02", name: "187# علبة م22 زمزم ثاني", price: "", image: "", hidden: false },
       { id: 1019, categoryId: "02", name: "291# علبة بلاستيك 503 قنواتي", price: "", image: "IMG-علبة 503.jpg", hidden: false },
       { id: 1018, categoryId: "02", name: "292# علبة بلاستيك 502 قنواتي", price: "", image: "IMG-علبه 502.jpg", hidden: false },
       { id: 1013, categoryId: "02", name: "297# علبة صوص 40+غطا قنواتي", price: "", image: "IMG-علبة صوص 40.jpg", hidden: false },
-      { id: 1011, categoryId: "02", name: "299# علبة صوص 80+غطا بدر", price: "", image: "IMG-علبة صوص 80.jpg", hidden: false },
+      { id: 1011, categoryId: "02", name: "299# علبة صوص 80+غطا بدر", price: "", image: "IMG-علبه صوص 80.jpg", hidden: false },
 
       // --- 03: فلين ---
       { id: 1086, categoryId: "03", name: "197# فلين بيتزا ك 38 اويس", price: "", image: "IMG-فلين بيتزا 38.jpg", hidden: false },
@@ -1096,7 +1097,7 @@
       { id: 46, categoryId: "07", name: "145# رول طويل مرخم", price: "", image: "IMG-رول ط ليزري مرغم.jpg", hidden: false },
       { id: 49, categoryId: "07", name: "154# رول نايلون مطري ٢م", price: "", image: "IMG-رول نايلو 2م.jpg", hidden: false },
       { id: 50, categoryId: "07", name: "155# رول نايلون مطري ٥م", price: "", image: "IMG-رول نايلو 5م.jpg", hidden: false },
-      { id: 1039, categoryId: "07", name: "263# رول مفارش صفرة الجميل", price: "", image: "IMG-رول مفارش سفره الجميل.jpg", hidden: false },
+      { id: 1039, categoryId: "07", name: "263# رول مفارش صفرة الجميل", price: "", image: "IMG-رول مفارش الجميل ك.jpg", hidden: false },
 
       // --- 08: معالق+شووك ---
       { id: 109, categoryId: "08", name: "36# معالق شفاف", price: "", image: "", hidden: false },
@@ -1114,7 +1115,7 @@
       { id: 31, categoryId: "09", name: "130# مسكات بشكير", price: "", image: "", hidden: false },
       { id: 32, categoryId: "09", name: "131# مريول مطببع", price: "", image: "", hidden: false },
       { id: 33, categoryId: "09", name: "132# رف براد", price: "", image: "IMG-رف براد.jpg", hidden: false },
-      { id: 48, categoryId: "09", name: "146# مريول بشكير", price: "", image: "IMG-مربول بشكير.jpg", hidden: false },
+      { id: 48, categoryId: "09", name: "146# مريول بشكير", price: "", image: "IMG-مريول بشكير.jpg", hidden: false },
       { id: 59, categoryId: "09", name: "165# مساحه قطن ريم", price: "", image: "IMG-مساحه قطن ريم.jpg", hidden: false },
       { id: 1074, categoryId: "09", name: "218# دعسة مصري ص", price: "", image: "IMG-دعسه مصري ص.jpg", hidden: false },
       { id: 1073, categoryId: "09", name: "219# دعسة مصري ك", price: "", image: "IMG-دعسه مصري ك.jpg", hidden: false },
@@ -1137,15 +1138,15 @@
 
       // --- 10: منوعات أخرى ---
       { id: 107, categoryId: "10", name: "32# ستريش", price: "", image: "IMG-ستريش.jpg", hidden: false },
-      { id: 108, categoryId: "9", name: "33# كفوف اسود", price: "", image: "", hidden: false },
+      { id: 108, categoryId: "09", name: "33# كفوف اسود", price: "", image: "", hidden: false },
       { id: 114, categoryId: "10", name: "44# كلينك", price: "", image: "IMG-كلينك.jpg", hidden: false },
       { id: 13, categoryId: "10", name: "109# شريط ترطيبط ملون", price: "", image: "", hidden: false },
       { id: 20, categoryId: "10", name: "116# اعواد شيش خشب", price: "", image: "", hidden: false },
       { id: 63, categoryId: "10", name: "174# رول كاشير", price: "", image: "", hidden: false },
       { id: 64, categoryId: "10", name: "175# حبال ربط ص", price: "", image: "IMG-حبل طربييت ص.jpg", hidden: false },
       { id: 65, categoryId: "10", name: "176# حبال ربط ك", price: "", image: "IMG-حبل طربييت ك.jpg", hidden: false },
-      { id: 77, categoryId: "9", name: "188# كفوف شفافة", price: "", image: "IMG-كفوف شفاف.jpg", hidden: false },
-      { id: 1060, categoryId: "9", name: "232# كفوف مغلف", price: "", image: "", hidden: false },
+      { id: 77, categoryId: "09", name: "188# كفوف شفافة", price: "", image: "IMG-كفوف شفاف.jpg", hidden: false },
+      { id: 1060, categoryId: "09", name: "232# كفوف مغلف", price: "", image: "", hidden: false },
       { id: 1038, categoryId: "10", name: "265# اعواد خشب اسنان ص", price: "", image: "IMG-اعواد خشب اسنان.jpg", hidden: false },
 
       // --- 11: مطربان +قناني ---
@@ -1175,11 +1176,11 @@
     let ignoreNextPopstate = false;
     let lastScrollY = window.scrollY;
 
-    // خريطة أسماء الأقسام للوصول السريع
     const categoryMap = {};
     categories.forEach(c => categoryMap[c.id] = c.name);
 
-    // إظهار أو إخفاء اللافتة العلوية
+    const noImageHtml = `<div class="no-img-placeholder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>بدون صورة</div>`;
+
     function setHeaderHidden(hidden) {
       const header = document.getElementById('mainHeader');
       if (hidden) {
@@ -1189,12 +1190,10 @@
       }
     }
 
-    // حساب عدد المنتجات الظاهرة لكل قسم
     function getCategoryCount(catId) {
       return products.filter(p => p.categoryId === catId && p.hidden !== true).length;
     }
 
-    // تحديث شكل زر الأسعار
     function updatePriceButtonUI() {
       const btn = document.getElementById('togglePricesBtn');
       if (showPrices) {
@@ -1206,7 +1205,6 @@
       }
     }
 
-    // فتح نافذة كلمة المرور
     function openPasswordModal() {
       const modal = document.getElementById('passwordModal');
       const input = document.getElementById('pricePasswordInput');
@@ -1217,13 +1215,11 @@
       setTimeout(() => input.focus(), 60);
     }
 
-    // إغلاق نافذة كلمة المرور
     function closePasswordModal() {
       document.getElementById('passwordModal').classList.add('hidden');
       document.getElementById('passwordError').textContent = '';
     }
 
-    // التحقق من كلمة المرور
     function verifyPricePassword() {
       const input = document.getElementById('pricePasswordInput');
       const err = document.getElementById('passwordError');
@@ -1240,7 +1236,6 @@
       }
     }
 
-    // تبديل حالة إظهار وإخفاء الأسعار داخل القسم (إخفاء = قفل تلقائي)
     function togglePrices() {
       if (!showPrices) {
         openPasswordModal();
@@ -1254,7 +1249,6 @@
       renderProducts(currentQuery);
     }
 
-    // رسم الأقسام في الرئيسية
     function renderCategories() {
       const grid = document.getElementById('categoriesGrid');
       grid.innerHTML = '';
@@ -1269,7 +1263,7 @@
         card.onclick = () => selectCategory(cat.id, cat.name);
         card.innerHTML = `
           <div class="category-img-wrap">
-            <img src="${cat.image}" class="category-img" loading="lazy" onerror="this.src='https://via.placeholder.com/300x160/fff7ed/c2410c?text=${encodeURIComponent(cat.name)}'">
+            <img src="${cat.image}" class="category-img" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x160/fff7ed/c2410c?text=${encodeURIComponent(cat.name)}'">
             <span class="category-badge">${count} صنف</span>
           </div>
           <div class="category-name">${cat.name}</div>
@@ -1278,7 +1272,6 @@
       });
     }
 
-    // رسم شريط التنقل السريع بين الأقسام
     function renderQuickCategoriesBar() {
       const bar = document.getElementById('quickCatsBar');
       bar.innerHTML = '';
@@ -1296,7 +1289,6 @@
       });
     }
 
-    // اختيار قسم معين
     function selectCategory(catId, catName, pushHistory = true) {
       activeCategory = catId;
       activeCategoryName = catName;
@@ -1318,7 +1310,6 @@
       }
     }
 
-    // العودة للرئيسية
     function showCategories() {
       activeCategory = null;
       activeCategoryName = null;
@@ -1356,7 +1347,15 @@
       }
     };
 
-    // بناء بطاقة منتج
+    function handleBrokenImage(imgEl) {
+      imgEl.onerror = null;
+      const box = imgEl.parentElement;
+      if (box) {
+        box.style.cursor = 'default';
+        box.innerHTML = noImageHtml;
+      }
+    }
+
     function createProductCard(p, showCategoryTag = false) {
       const catName = categoryMap[p.categoryId] || '';
       const msg = encodeURIComponent(`السلام عليكم مركز حارم، استفسار عن توفر وسعر المنتج:
@@ -1368,12 +1367,12 @@
       card.className = 'product-card';
 
       const hasImage = p.image && p.image.trim() !== '';
+      const encodedSrc = hasImage ? encodeURI(p.image.trim()) : '';
       const safeTitle = p.name.replace(/'/g, "\\'");
       const imgHtml = hasImage
-        ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onclick="openImageModal('${p.image}', '${safeTitle}')" onerror="this.parentElement.innerHTML='<div class=\'no-img-placeholder\'>بدون صورة</div>'">`
-        : `<div class="no-img-placeholder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>بدون صورة</div>`;
+        ? `<img src="${encodedSrc}" alt="${p.name}" loading="lazy" onclick="openImageModal('${encodedSrc}', '${safeTitle}')" onload="if(!this.naturalWidth) handleBrokenImage(this)" onerror="handleBrokenImage(this)">`
+        : noImageHtml;
 
-      // إظهار السعر فقط إذا كان الزر مفعّل
       let priceHtml = '';
       if (showPrices) {
         const hasPrice = p.price && p.price.trim() !== '';
@@ -1403,7 +1402,6 @@
       return card;
     }
 
-    // رسم المنتجات داخل القسم المختار
     function renderProducts(searchQuery = '') {
       const grid = document.getElementById('productsGrid');
       grid.innerHTML = '';
@@ -1426,7 +1424,6 @@
       });
     }
 
-    // فلترة البحث داخل القسم
     function filterProducts() {
       const input = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearLocalSearch');
@@ -1447,7 +1444,6 @@
       renderProducts('');
     }
 
-    // البحث الشامل في كل الأقسام
     function handleGlobalSearch() {
       const input = document.getElementById('globalSearchInput');
       const clearBtn = document.getElementById('clearGlobalSearch');
@@ -1486,7 +1482,6 @@
       document.getElementById('categoriesMainSection').classList.remove('hidden');
     }
 
-    // نافذة تكبير الصورة
     function hideImageModalUI() {
       isLightboxOpen = false;
       document.getElementById('imageModal').classList.add('hidden');
@@ -1518,7 +1513,6 @@
       }
     }
 
-    // إظهار زر الصعود للأعلى وإخفاء/إظهار اللافتة العلوية عند التمرير داخل المنتجات
     window.addEventListener('scroll', () => {
       const currentScrollY = window.scrollY;
       const btn = document.getElementById('scrollTopBtn');
