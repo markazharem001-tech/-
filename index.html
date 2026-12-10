@@ -888,6 +888,7 @@
     // ==========================================
     const WHATSAPP_NUMBER = "963997371320";
     const PRICE_PASSWORD = "1962";
+    const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/markazharem001-tech/markazharem/main/";
     let showPrices = false;
 
     // ==========================================
@@ -908,7 +909,7 @@
     ];
 
     // ==========================================
-    // 3. قائمة المنتجات المطابقة مع ملفات المستودع
+    // 3. قائمة المنتجات الكاملة
     // ==========================================
     let products = [
       // --- 01: اكياس ---
@@ -1348,6 +1349,21 @@
     };
 
     function handleBrokenImage(imgEl) {
+      const rawFile = imgEl.getAttribute('data-raw-file');
+      const fallbackUrl = imgEl.getAttribute('data-fallback-url');
+
+      if (!imgEl.getAttribute('data-tried-fallback') && fallbackUrl) {
+        imgEl.setAttribute('data-tried-fallback', '1');
+        imgEl.src = fallbackUrl;
+        return;
+      }
+
+      if (!imgEl.getAttribute('data-tried-raw-root') && rawFile) {
+        imgEl.setAttribute('data-tried-raw-root', '1');
+        imgEl.src = GITHUB_RAW_BASE + encodeURIComponent(rawFile);
+        return;
+      }
+
       imgEl.onerror = null;
       const box = imgEl.parentElement;
       if (box) {
@@ -1366,11 +1382,14 @@
       const card = document.createElement('div');
       card.className = 'product-card';
 
-      const hasImage = p.image && p.image.trim() !== '';
-      const encodedSrc = hasImage ? encodeURI(p.image.trim()) : '';
+      const cleanFile = p.image ? p.image.trim() : '';
+      const hasImage = cleanFile !== '';
+      const encodedSrc = hasImage ? encodeURI(cleanFile) : '';
+      const fallbackSrc = hasImage ? (GITHUB_RAW_BASE + encodeURI(cleanFile)) : '';
       const safeTitle = p.name.replace(/'/g, "\\'");
+      const safeFileAttr = cleanFile.replace(/"/g, '&quot;');
       const imgHtml = hasImage
-        ? `<img src="${encodedSrc}" alt="${p.name}" loading="lazy" onclick="openImageModal('${encodedSrc}', '${safeTitle}')" onload="if(!this.naturalWidth) handleBrokenImage(this)" onerror="handleBrokenImage(this)">`
+        ? `<img src="${encodedSrc}" data-raw-file="${safeFileAttr}" data-fallback-url="${fallbackSrc}" alt="${p.name}" loading="lazy" onclick="openImageModal(this.currentSrc || '${encodedSrc}', '${safeTitle}')" onload="if(!this.naturalWidth) handleBrokenImage(this)" onerror="handleBrokenImage(this)">`
         : noImageHtml;
 
       let priceHtml = '';
