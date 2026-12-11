@@ -42,9 +42,11 @@
       background-attachment: fixed;
       color: var(--text-main);
       padding-top: 86px;
-      padding-bottom: 60px;
+      padding-bottom: 0;
       line-height: 1.5;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     @media (max-width: 639px) {
@@ -164,8 +166,10 @@
     /* الحاوية الرئيسية */
     .container {
       max-width: 960px;
-      margin: 20px auto;
+      width: 100%;
+      margin: 20px auto 40px;
       padding: 0 16px;
+      flex: 1;
     }
 
     /* شريط البحث الشامل في الرئيسية */
@@ -694,6 +698,168 @@
       transform: scale(0.97);
     }
 
+    /* الفوتر (تذييل الصفحة) المستوحى من التصميم المنظم */
+    .site-footer {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 2px solid #fdba74;
+      box-shadow: 0 -6px 24px rgba(234, 88, 12, 0.08);
+      margin-top: auto;
+      color: var(--text-main);
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 20px;
+    }
+
+    .footer-top-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #fed7aa;
+    }
+
+    .colorful-center-name {
+      font-size: 1.55rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ea580c 0%, #d97706 45%, #c2410c 75%, #ea580c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .colorful-center-badge {
+      -webkit-text-fill-color: #ffffff;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+    }
+
+    .welcome-visit-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #c2410c;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      padding: 6px 16px;
+      border-radius: 25px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    @media (max-width: 720px) {
+      .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .footer-col-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #431407;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    .footer-list li {
+      line-height: 1.5;
+    }
+
+    .footer-link {
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .footer-phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 3px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      margin-top: 2px;
+    }
+
+    .footer-phone-pill:hover {
+      background: #ffedd5;
+      border-color: var(--primary);
+    }
+
+    .footer-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .footer-designer-box {
+      font-weight: 800;
+      color: #431407;
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .footer-designer-names {
+      background: linear-gradient(90deg, #ea580c, #d97706);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
     /* نافذة تكبير الصورة (Lightbox) */
     .image-modal {
       position: fixed;
@@ -869,6 +1035,65 @@
 
   </div>
 
+  <!-- فوتر نهاية الصفحة -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-banner">
+        <div class="colorful-center-name">
+          <span>مركز حارم</span>
+          <span class="colorful-center-badge">نايلون و مستلزمات مطاعم</span>
+        </div>
+        <div class="welcome-visit-text">✨ نتمنى زيارتكم ✨</div>
+      </div>
+
+      <div class="footer-columns">
+        <!-- العمود الأول: الإدارة وصاحب المركز -->
+        <div>
+          <div class="footer-col-title">صاحب المركز</div>
+          <ul class="footer-list">
+            <li><strong>أبو إسماعيل حمامي</strong></li>
+            <li><strong>عبدالله حمامي</strong></li>
+          </ul>
+        </div>
+
+        <!-- العمود الثاني: أرقام التواصل -->
+        <div>
+          <div class="footer-col-title">أرقام التواصل</div>
+          <ul class="footer-list">
+            <li>
+              <span>رقم أبو إسماعيل:</span><br>
+              <a href="https://wa.me/963954396861" target="_blank" rel="noopener noreferrer" class="footer-phone-pill">+963 954 396 861</a>
+            </li>
+            <li>
+              <span>رقم عبدالله:</span><br>
+              <a href="https://wa.me/963997371320" target="_blank" rel="noopener noreferrer" class="footer-phone-pill">+963 997 371 320</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- العمود الثالث: عنوان المحل -->
+        <div>
+          <div class="footer-col-title">عنوان المحل</div>
+          <ul class="footer-list">
+            <li>دمشق - دويلعا - شارع جورة - جنب صيدلية ابتسام</li>
+            <li>
+              <a href="https://maps.app.goo.gl/JAFzruUymZh5JQwUA" target="_blank" rel="noopener noreferrer" class="footer-link">
+                عرض الموقع على الخريطة ←
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div class="footer-designer-box">
+          مصمم الصفحة: <span class="footer-designer-names">محمد جنيدي و عبدالله حمامي</span>
+        </div>
+        <div>جميع الحقوق محفوظة © مركز حارم</div>
+      </div>
+    </div>
+  </footer>
+
   <!-- نافذة كلمة مرور الأسعار -->
   <div id="passwordModal" class="password-modal hidden" onclick="closePasswordModal()">
     <div class="password-box" onclick="event.stopPropagation()">
@@ -924,79 +1149,79 @@
     // ==========================================
     let products = [
       // --- 01: اكياس ---
-      { id: 83, categoryId: "01", name: "2# اكياس شيال سما", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس شيال سما.jpg", hidden: false },
-      { id: 84, categoryId: "01", name: "3# اكياس شفاف سما", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس شفاف سما.jpg", hidden: false },
-      { id: 3, categoryId: "01", name: "20# اكياس شيال نورس", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس شيال نورس.jpg", hidden: false },
+      { id: 83, categoryId: "01", name: "2# اكياس شيال سما", buyPrice: "0.77$", wholesalePrice: "0.84$", image: "IMG-اكياس شيال سما.jpg", hidden: false },
+      { id: 84, categoryId: "01", name: "3# اكياس شفاف سما", buyPrice: "1.54$", wholesalePrice: "2.19$", image: "IMG-اكياس شفاف سما.jpg", hidden: false },
+      { id: 3, categoryId: "01", name: "20# اكياس شيال نورس", buyPrice: "1.85$", wholesalePrice: "2.05$", image: "IMG-اكياس شيال نورس.jpg", hidden: false },
       { id: 1312, categoryId: "01", name: "21# اكياس شفاف نورس", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "", hidden: false },
-      { id: 98, categoryId: "01", name: "22# اكياس ربطة نورس", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس ربطا نورس.jpg", hidden: false },
-      { id: 99, categoryId: "01", name: "23# اكياس سندويش نورس", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس سندويش نورس.jpg", hidden: false },
-      { id: 102, categoryId: "01", name: "26# اكياس مطبوع نورس", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس مطبوع نورس.jpg", hidden: false },
-      { id: 103, categoryId: "01", name: "28# اكياس زبالة نورس", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس زباله نورس.jpg", hidden: false },
-      { id: 105, categoryId: "01", name: "30# رول الحلاق زباله", buyPrice: "0.75$", wholesalePrice: "0.92$", image: "IMG-رول زباله حلاق.jpg", hidden: false },
-      { id: 106, categoryId: "01", name: "31# اكياس منقت ورد نورس", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس منقت ورد.jpg", hidden: false },
-      { id: 26, categoryId: "01", name: "122# اكياس زبالة ثاني", buyPrice: "1.10$", wholesalePrice: "1.23$", image: "IMG-اكياس زباله ثاني.jpg", hidden: false },
-      { id: 28, categoryId: "01", name: "127# اكياس كريستال", buyPrice: "2.25$", wholesalePrice: "2.60$", image: "IMG-اكياس كريستال.jpg", hidden: false },
-      { id: 51, categoryId: "01", name: "157# اكياس حراام 120/70", buyPrice: "2.00$", wholesalePrice: "2.40$", image: "IMG-اكياس حرام.jpg", hidden: false },
-      { id: 52, categoryId: "01", name: "158# اكياس خبز", buyPrice: "1.80$", wholesalePrice: "2.19$", image: "IMG-اكياس خبز.jpg", hidden: false },
-      { id: 60, categoryId: "01", name: "166# رول زبالة ثاني", buyPrice: "0.33$", wholesalePrice: "0.42$", image: "IMG-رول زبال ثاني.jpg", hidden: false },
-      { id: 62, categoryId: "01", name: "173# اكياس شفاف بهارات ص", buyPrice: "2.25$", wholesalePrice: "2.63$", image: "IMG-اكياس بهرات ص.jpg", hidden: false },
+      { id: 98, categoryId: "01", name: "22# اكياس ربطة نورس", buyPrice: "1.00$", wholesalePrice: "1.15$", image: "IMG-اكياس ربطا نورس.jpg", hidden: false },
+      { id: 99, categoryId: "01", name: "23# اكياس سندويش نورس", buyPrice: "2.00$", wholesalePrice: "2.29$", image: "IMG-اكياس سندويش نورس.jpg", hidden: false },
+      { id: 102, categoryId: "01", name: "26# اكياس مطبوع نورس", buyPrice: "1.90$", wholesalePrice: "2.24$", image: "IMG-اكياس مطبوع نورس.jpg", hidden: false },
+      { id: 103, categoryId: "01", name: "28# اكياس زبالة نورس", buyPrice: "1.16$", wholesalePrice: "1.32$", image: "IMG-اكياس زباله نورس.jpg", hidden: false },
+      { id: 105, categoryId: "01", name: "30# رول الحلاق زباله", buyPrice: "0.48$", wholesalePrice: "0.56$", image: "IMG-رول زباله حلاق.jpg", hidden: false },
+      { id: 106, categoryId: "01", name: "31# اكياس منقت ورد نورس", buyPrice: "1.30$", wholesalePrice: "1.50$", image: "IMG-اكياس منقت ورد.jpg", hidden: false },
+      { id: 26, categoryId: "01", name: "122# اكياس زبالة ثاني", buyPrice: "0.82$", wholesalePrice: "1.02$", image: "IMG-اكياس زباله ثاني.jpg", hidden: false },
+      { id: 28, categoryId: "01", name: "127# اكياس كريستال", buyPrice: "3.25$", wholesalePrice: "3.87$", image: "IMG-اكياس كريستال.jpg", hidden: false },
+      { id: 51, categoryId: "01", name: "157# اكياس حراام 120/70", buyPrice: "1.90$", wholesalePrice: "2.25$", image: "IMG-اكياس حرام.jpg", hidden: false },
+      { id: 52, categoryId: "01", name: "158# اكياس خبز", buyPrice: "1.80$", wholesalePrice: "2.06$", image: "IMG-اكياس خبز.jpg", hidden: false },
+      { id: 60, categoryId: "01", name: "166# رول زبالة ثاني", buyPrice: "0.31$", wholesalePrice: "0.38$", image: "IMG-رول زبال ثاني.jpg", hidden: false },
+      { id: 62, categoryId: "01", name: "173# اكياس شفاف بهارات ص", buyPrice: "2.15$", wholesalePrice: "2.38$", image: "IMG-اكياس بهرات ص.jpg", hidden: false },
       { id: 79, categoryId: "01", name: "190# اكياس شيال الخلاص 75+95", buyPrice: "1.26$", wholesalePrice: "1.50$", image: "IMG-اكياس اخلاص 95.jpg", hidden: false },
-      { id: 1077, categoryId: "01", name: "215# اكياس شيال ابيض", buyPrice: "1.80$", wholesalePrice: "2.04$", image: "IMG-اكياس شيال ابيض.jpg", hidden: false },
-      { id: 1056, categoryId: "01", name: "245# اكياس شيال 75+95 ابيض", buyPrice: "1.20$", wholesalePrice: "1.39$", image: "IMG-اكياس شيال ابيض 75.jpg", hidden: false },
-      { id: 1048, categoryId: "01", name: "253# اكياس شفاف 70\\100", buyPrice: "1.90$", wholesalePrice: "2.11$", image: "IMG-اكياس شفاف 100.70.jpg", hidden: false },
-      { id: 1042, categoryId: "01", name: "259# اكياس مطبوع ابيض", buyPrice: "1.75$", wholesalePrice: "2.04$", image: "IMG-اكياس مطبوع ابيض.jpg", hidden: false },
-      { id: 1040, categoryId: "01", name: "261# اكياس مطبوع ويلكم", buyPrice: "1.35$", wholesalePrice: "1.61$", image: "IMG-اكياس مطبوع ويلكام.jpg", hidden: false },
-      { id: 1017, categoryId: "01", name: "293# اكياس شفاف فروج", buyPrice: "1.83$", wholesalePrice: "2.06$", image: "IMG-اكياس فرةج.jpg", hidden: false },
-      { id: 1016, categoryId: "01", name: "294# اكياس ربطة الغنى ك", buyPrice: "1.83$", wholesalePrice: "2.06$", image: "IMG-اكياس ربطا الغني ك.jpg", hidden: false },
+      { id: 1077, categoryId: "01", name: "215# اكياس شيال ابيض", buyPrice: "1.85$", wholesalePrice: "2.19$", image: "IMG-اكياس شيال ابيض.jpg", hidden: false },
+      { id: 1056, categoryId: "01", name: "245# اكياس شيال 75+95 ابيض", buyPrice: "0.95$", wholesalePrice: "1.22$", image: "IMG-اكياس شيال ابيض 75.jpg", hidden: false },
+      { id: 1048, categoryId: "01", name: "253# اكياس شفاف 70\\100", buyPrice: "1.90$", wholesalePrice: "2.24$", image: "IMG-اكياس شفاف 100.70.jpg", hidden: false },
+      { id: 1042, categoryId: "01", name: "259# اكياس مطبوع ابيض", buyPrice: "1.78$", wholesalePrice: "2.11$", image: "IMG-اكياس مطبوع ابيض.jpg", hidden: false },
+      { id: 1040, categoryId: "01", name: "261# اكياس مطبوع ويلكم", buyPrice: "1.91$", wholesalePrice: "2.17$", image: "IMG-اكياس مطبوع ويلكام.jpg", hidden: false },
+      { id: 1017, categoryId: "01", name: "293# اكياس شفاف فروج", buyPrice: "0.33$", wholesalePrice: "0.42$", image: "IMG-اكياس فرةج.jpg", hidden: false },
+      { id: 1016, categoryId: "01", name: "294# اكياس ربطة الغنى ك", buyPrice: "0.95$", wholesalePrice: "1.11$", image: "IMG-اكياس ربطا الغني ك.jpg", hidden: false },
       { id: 1009, categoryId: "01", name: "302# اكياس شفاف بهرات ك", buyPrice: "1.90$", wholesalePrice: "2.19$", image: "IMG-اكياس بهرات ك.jpg", hidden: false },
       { id: 1008, categoryId: "01", name: "303# اكياس شفاف الامان", buyPrice: "1.88$", wholesalePrice: "2.19$", image: "IMG-اكياس شفاف امان.jpg", hidden: false },
-      { id: 1300, categoryId: "01", name: "124# اكياس الغنى ص", buyPrice: "1.38$", wholesalePrice: "1.55$", image: "IMG-اكياس ربطه الغني ص.jpg", hidden: false },
+      { id: 1300, categoryId: "01", name: "124# اكياس الغنى ص", buyPrice: "0.24$", wholesalePrice: "0.29$", image: "IMG-اكياس ربطه الغني ص.jpg", hidden: false },
 
       // --- 02: علب بلاستيك ---
-      { id: 85, categoryId: "02", name: "4# علبة 2 كيلو بدر", buyPrice: "0.14$", wholesalePrice: "0.17$", image: "IMG-علبه 2 كيلو بدر.jpg", hidden: false },
-      { id: 86, categoryId: "02", name: "5# علبة 1 كيلو بدر", buyPrice: "2.02$", wholesalePrice: "2.39$", image: "IMG-علبه 1 كيلو بدر.jpg", hidden: false },
-      { id: 87, categoryId: "02", name: "6# علبة 500غ شفاف بدر", buyPrice: "1.20$", wholesalePrice: "1.48$", image: "IMG-علبه 500 بدر.jpg", hidden: false },
-      { id: 88, categoryId: "02", name: "7# علبة حبة رمان بدر", buyPrice: "2.48$", wholesalePrice: "2.89$", image: "IMG-حبة رمان.jpg", hidden: false },
-      { id: 89, categoryId: "02", name: "9# علبة حمص 175 بدر", buyPrice: "1.20$", wholesalePrice: "1.48$", image: "IMG-علبة حموص ط 175.jpg", hidden: false },
-      { id: 90, categoryId: "02", name: "10# علبة حمص 125غ اسود بدر", buyPrice: "1.12$", wholesalePrice: "1.41$", image: "IMG-علبه حموص 125.jpg", hidden: false },
-      { id: 94, categoryId: "02", name: "14# صحن 22سم بلاستيك بدر", buyPrice: "1.61$", wholesalePrice: "1.90$", image: "IMG-صحن بلاستيك 21 بدر.jpg", hidden: false },
-      { id: 95, categoryId: "02", name: "15# صحن 17سم بلاستيك بدر", buyPrice: "0.97$", wholesalePrice: "1.16$", image: "IMG-صحن بلاستيك 17 بدر.jpg", hidden: false },
-      { id: 131, categoryId: "02", name: "63# علبة بلاستيك 1000 مسح زمزم131", buyPrice: "1.95$", wholesalePrice: "2.20$", image: "IMG-علبه 1000 مسح.jpg", hidden: false },
-      { id: 132, categoryId: "02", name: "64# علبة بلاستيك 2500 عالي زمزم", buyPrice: "4.30$", wholesalePrice: "4.79$", image: "IMG-علبة 2500.jpg", hidden: false },
-      { id: 133, categoryId: "02", name: "65# علبة بلاستيك 1500 مسح زمزم", buyPrice: "2.95$", wholesalePrice: "3.31$", image: "", hidden: true },
-      { id: 134, categoryId: "02", name: "66# علبة بلاستيك 600 زمزم", buyPrice: "1.60$", wholesalePrice: "1.83$", image: "IMG-علبه 600.jpg", hidden: false },
-      { id: 135, categoryId: "02", name: "67# علبة بلاستيك سرفيس رباعي 124", buyPrice: "2.80$", wholesalePrice: "3.17$", image: "IMG-علبة سرفيس رباعي 133.jpg", hidden: false },
-      { id: 136, categoryId: "02", name: "68# علبة بلاستيك 250غ زمزم", buyPrice: "0.75$", wholesalePrice: "0.88$", image: "IMG-علبه 250.jpg", hidden: false },
-      { id: 137, categoryId: "02", name: "69# علبة بلاستيك ثلاثي وجبة زمزم", buyPrice: "3.00$", wholesalePrice: "3.45$", image: "IMG-وجبة ثلاثي.jpg", hidden: false },
-      { id: 138, categoryId: "02", name: "70# علبة بلاستيك 150غ زمزم", buyPrice: "0.62$", wholesalePrice: "0.74$", image: "IMG-علبة 150 زمزم.jpg", hidden: false },
-      { id: 139, categoryId: "02", name: "71# علبة بلاستيك ثنائ وجبة زمزم", buyPrice: "2.60$", wholesalePrice: "2.96$", image: "IMG-علبة وجبة ثنأي.jpg", hidden: false },
-      { id: 140, categoryId: "02", name: "72# علبة بلاستيك 500غ زمزم", buyPrice: "1.17$", wholesalePrice: "1.34$", image: "IMG-علبه 500.jpg", hidden: false },
-      { id: 141, categoryId: "02", name: "73# علبة بلاستيك 50غ زمزم", buyPrice: "0.42$", wholesalePrice: "0.49$", image: "IMG-علبه 50.jpg", hidden: false },
-      { id: 142, categoryId: "02", name: "74# علبة بلاستيك 1000غ 22م زمزم", buyPrice: "2.25$", wholesalePrice: "2.54$", image: "IMG-علبه م22 1000.jpg", hidden: false },
-      { id: 143, categoryId: "02", name: "75# علبة بلاستيك 100غ زمزم", buyPrice: "0.52$", wholesalePrice: "0.62$", image: "IMG-علبه 100.jpg", hidden: false },
-      { id: 144, categoryId: "02", name: "76# علبة بلاستيك سرفيس ثلاثي 143 زمزم", buyPrice: "4.60$", wholesalePrice: "5.21$", image: "IMG-علبه 143.jpg", hidden: false },
-      { id: 145, categoryId: "02", name: "77# علبة بلاستيك سرفيس ثنائ 142 زمزم", buyPrice: "3.25$", wholesalePrice: "3.66$", image: "IMG-علبه 142.jpg", hidden: false },
-      { id: 148, categoryId: "02", name: "80# علبة حبة رمان صغيرة جوهرة", buyPrice: "1.80$", wholesalePrice: "2.04$", image: "IMG-علبة حبت رمان ص جوهره.jpg", hidden: false },
-      { id: 149, categoryId: "02", name: "81# علبة بلاستيك وجبة رباعي زمزم", buyPrice: "4.50$", wholesalePrice: "5.07$", image: "IMG-علبه وجبة رباعي.jpg", hidden: false },
-      { id: 150, categoryId: "02", name: "82# علبة بلاستيك 1000 عالي زمزم", buyPrice: "2.15$", wholesalePrice: "2.46$", image: "IMG-علبه 1000 عالي.jpg", hidden: false },
-      { id: 151, categoryId: "02", name: "83# علبة بلاستيك 2000 مسح زمزم", buyPrice: "3.30$", wholesalePrice: "3.73$", image: "IMG-علبة 2000.jpg", hidden: false },
-      { id: 152, categoryId: "02", name: "84# علبة بلاستيك وجبة ساده زمزم", buyPrice: "2.60$", wholesalePrice: "2.96$", image: "IMG-علبه وجبه ساده.jpg", hidden: false },
-      { id: 153, categoryId: "02", name: "85# علبة بلاستيك 80غ زمزم", buyPrice: "0.52$", wholesalePrice: "0.62$", image: "IMG-علبة 80.jpg", hidden: false },
+      { id: 85, categoryId: "02", name: "4# علبة 2 كيلو بدر", buyPrice: "3.58$", wholesalePrice: "3.87$", image: "IMG-علبه 2 كيلو بدر.jpg", hidden: false },
+      { id: 86, categoryId: "02", name: "5# علبة 1 كيلو بدر", buyPrice: "1.78$", wholesalePrice: "1.97$", image: "IMG-علبه 1 كيلو بدر.jpg", hidden: false },
+      { id: 87, categoryId: "02", name: "6# علبة 500غ شفاف بدر", buyPrice: "0.93$", wholesalePrice: "1.20$", image: "IMG-علبه 500 بدر.jpg", hidden: false },
+      { id: 88, categoryId: "02", name: "7# علبة حبة رمان بدر", buyPrice: "0.59$", wholesalePrice: "0.75$", image: "IMG-حبة رمان.jpg", hidden: false },
+      { id: 89, categoryId: "02", name: "9# علبة حمص 175 بدر", buyPrice: "0.70$", wholesalePrice: "0.81$", image: "IMG-علبة حموص ط 175.jpg", hidden: false },
+      { id: 90, categoryId: "02", name: "10# علبة حمص 125غ اسود بدر", buyPrice: "0.70$", wholesalePrice: "0.81$", image: "IMG-علبه حموص 125.jpg", hidden: false },
+      { id: 94, categoryId: "02", name: "14# صحن 22سم بلاستيك بدر", buyPrice: "0.65$", wholesalePrice: "0.78$", image: "IMG-صحن بلاستيك 21 بدر.jpg", hidden: false },
+      { id: 95, categoryId: "02", name: "15# صحن 17سم بلاستيك بدر", buyPrice: "0.48$", wholesalePrice: "0.56$", image: "IMG-صحن بلاستيك 17 بدر.jpg", hidden: false },
+      { id: 131, categoryId: "02", name: "63# علبة بلاستيك 1000 مسح زمزم131", buyPrice: "5.00$", wholesalePrice: "5.59$", image: "IMG-علبه 1000 مسح.jpg", hidden: false },
+      { id: 132, categoryId: "02", name: "64# علبة بلاستيك 2500 عالي زمزم", buyPrice: "12.00$", wholesalePrice: "13.16$", image: "IMG-علبة 2500.jpg", hidden: false },
+      { id: 133, categoryId: "02", name: "65# علبة بلاستيك 1500 مسح زمزم", buyPrice: "12.00$", wholesalePrice: "13.16$", image: "", hidden: true },
+      { id: 134, categoryId: "02", name: "66# علبة بلاستيك 600 زمزم", buyPrice: "3.80$", wholesalePrice: "4.34$", image: "IMG-علبه 600.jpg", hidden: false },
+      { id: 135, categoryId: "02", name: "67# علبة بلاستيك سرفيس رباعي 124", buyPrice: "10.00$", wholesalePrice: "10.92$", image: "IMG-علبة سرفيس رباعي 133.jpg", hidden: false },
+      { id: 136, categoryId: "02", name: "68# علبة بلاستيك 250غ زمزم", buyPrice: "1.70$", wholesalePrice: "2.12$", image: "IMG-علبه 250.jpg", hidden: false },
+      { id: 137, categoryId: "02", name: "69# علبة بلاستيك ثلاثي وجبة زمزم", buyPrice: "6.25$", wholesalePrice: "7.04$", image: "IMG-وجبة ثلاثي.jpg", hidden: false },
+      { id: 138, categoryId: "02", name: "70# علبة بلاستيك 150غ زمزم", buyPrice: "1.90$", wholesalePrice: "2.30$", image: "IMG-علبة 150 زمزم.jpg", hidden: false },
+      { id: 139, categoryId: "02", name: "71# علبة بلاستيك ثنائ وجبة زمزم", buyPrice: "6.25$", wholesalePrice: "7.04$", image: "IMG-علبة وجبة ثنأي.jpg", hidden: false },
+      { id: 140, categoryId: "02", name: "72# علبة بلاستيك 500غ زمزم", buyPrice: "3.00$", wholesalePrice: "36.18$", image: "IMG-علبه 500.jpg", hidden: false },
+      { id: 141, categoryId: "02", name: "73# علبة بلاستيك 50غ زمزم", buyPrice: "1.10$", wholesalePrice: "1.32$", image: "IMG-علبه 50.jpg", hidden: false },
+      { id: 142, categoryId: "02", name: "74# علبة بلاستيك 1000غ 22م زمزم", buyPrice: "10.50$", wholesalePrice: "11.84$", image: "IMG-علبه م22 1000.jpg", hidden: false },
+      { id: 143, categoryId: "02", name: "75# علبة بلاستيك 100غ زمزم", buyPrice: "1.60$", wholesalePrice: "1.84$", image: "IMG-علبه 100.jpg", hidden: false },
+      { id: 144, categoryId: "02", name: "76# علبة بلاستيك سرفيس ثلاثي 143 زمزم", buyPrice: "3.83$", wholesalePrice: "4.41$", image: "IMG-علبه 143.jpg", hidden: false },
+      { id: 145, categoryId: "02", name: "77# علبة بلاستيك سرفيس ثنائ 142 زمزم", buyPrice: "4.00$", wholesalePrice: "4.23$", image: "IMG-علبه 142.jpg", hidden: false },
+      { id: 148, categoryId: "02", name: "80# علبة حبة رمان صغيرة جوهرة", buyPrice: "1.26$", wholesalePrice: "1.46$", image: "IMG-علبة حبت رمان ص جوهره.jpg", hidden: false },
+      { id: 149, categoryId: "02", name: "81# علبة بلاستيك وجبة رباعي زمزم", buyPrice: "6.25$", wholesalePrice: "7.04$", image: "IMG-علبه وجبة رباعي.jpg", hidden: false },
+      { id: 150, categoryId: "02", name: "82# علبة بلاستيك 1000 عالي زمزم", buyPrice: "5.00$", wholesalePrice: "5.63$", image: "IMG-علبه 1000 عالي.jpg", hidden: false },
+      { id: 151, categoryId: "02", name: "83# علبة بلاستيك 2000 مسح زمزم", buyPrice: "12.00$", wholesalePrice: "13.16$", image: "IMG-علبة 2000.jpg", hidden: false },
+      { id: 152, categoryId: "02", name: "84# علبة بلاستيك وجبة ساده زمزم", buyPrice: "6.25$", wholesalePrice: "7.04$", image: "IMG-علبه وجبه ساده.jpg", hidden: false },
+      { id: 153, categoryId: "02", name: "85# علبة بلاستيك 80غ زمزم", buyPrice: "1.15$", wholesalePrice: "1.32$", image: "IMG-علبة 80.jpg", hidden: false },
       { id: 1313, categoryId: "02", name: "106# علبة بطاتا", buyPrice: "1.15$", wholesalePrice: "1.23$", image: "", hidden: false },
-      { id: 53, categoryId: "02", name: "159# صحن بلاستيك مستطيل 101 الكا", buyPrice: "0.70$", wholesalePrice: "0.82$", image: "IMG-الكا 101.jpg", hidden: false },
-      { id: 54, categoryId: "02", name: "160# صحن بلاستيك مستطيل 102 الكا", buyPrice: "0.79$", wholesalePrice: "0.94$", image: "IMG-الكا 102.jpg", hidden: false },
-      { id: 55, categoryId: "02", name: "161# صحن بلاستيك مستطيل 105 الكا", buyPrice: "0.95$", wholesalePrice: "1.13$", image: "IMG-الكا 105.jpg", hidden: false },
-      { id: 56, categoryId: "02", name: "162# صحن بلاستيك مستطيل 119 الكا", buyPrice: "1.14$", wholesalePrice: "1.34$", image: "IMG-الكا 119.jpg", hidden: false },
-      { id: 57, categoryId: "02", name: "163# صحن بلاستيك ١٧سم 164 الكا", buyPrice: "0.84$", wholesalePrice: "0.99$", image: "IMG-صحن بلاستيك 17 الكا.jpg", hidden: false },
-      { id: 58, categoryId: "02", name: "164# صحن بلاستي٢١سم 166 الكا", buyPrice: "1.20$", wholesalePrice: "1.41$", image: "IMG-صحن بلاستيك 22 الكا.jpg", hidden: false },
-      { id: 71, categoryId: "02", name: "182# علبة مربع ٢كيلو+غطا", buyPrice: "0.14$", wholesalePrice: "0.17$", image: "IMG-علبة مربع 2 كيلو.jpg", hidden: false },
-      { id: 72, categoryId: "02", name: "183# علبة 16س 800غ+غطا", buyPrice: "0.08$", wholesalePrice: "0.10$", image: "IMG-علبة 16س 800.jpg", hidden: false },
-      { id: 73, categoryId: "02", name: "184# علبة 16س 1000غ+غطا", buyPrice: "0.09$", wholesalePrice: "0.11$", image: "IMG-علبة 16س 1000.jpg", hidden: false },
-      { id: 74, categoryId: "02", name: "185# علبة 133 زمزم", buyPrice: "2.35$", wholesalePrice: "2.68$", image: "IMG-علبة سرفيس رباعي 133.jpg", hidden: false },
-      { id: 75, categoryId: "02", name: "186# علبة 134 زمزم", buyPrice: "2.35$", wholesalePrice: "2.68$", image: "IMG-علبة 134.jpg", hidden: false },
-      { id: 1019, categoryId: "02", name: "291# علبة بلاستيك 503 قنواتي", buyPrice: "1.52$", wholesalePrice: "1.74$", image: "IMG-علبة 503.jpg", hidden: false },
-      { id: 1018, categoryId: "02", name: "292# علبة بلاستيك 502 قنواتي", buyPrice: "1.18$", wholesalePrice: "1.39$", image: "IMG-علبه 502.jpg", hidden: false },
-      { id: 1013, categoryId: "02", name: "297# علبة صوص 40+غطا قنواتي", buyPrice: "1.03$", wholesalePrice: "1.17$", image: "IMG-علبة صوص 40.jpg", hidden: false },
+      { id: 53, categoryId: "02", name: "159# صحن بلاستيك مستطيل 101 الكا", buyPrice: "3.90$", wholesalePrice: "4.51$", image: "IMG-الكا 101.jpg", hidden: false },
+      { id: 54, categoryId: "02", name: "160# صحن بلاستيك مستطيل 102 الكا", buyPrice: "3.90$", wholesalePrice: "4.51$", image: "IMG-الكا 102.jpg", hidden: false },
+      { id: 55, categoryId: "02", name: "161# صحن بلاستيك مستطيل 105 الكا", buyPrice: "3.90$", wholesalePrice: "4.51$", image: "IMG-الكا 105.jpg", hidden: false },
+      { id: 56, categoryId: "02", name: "162# صحن بلاستيك مستطيل 119 الكا", buyPrice: "3.90$", wholesalePrice: "4.51$", image: "IMG-الكا 119.jpg", hidden: false },
+      { id: 57, categoryId: "02", name: "163# صحن بلاستيك ١٧سم 164 الكا", buyPrice: "0.46$", wholesalePrice: "0.59$", image: "IMG-صحن بلاستيك 17 الكا.jpg", hidden: false },
+      { id: 58, categoryId: "02", name: "164# صحن بلاستي٢١سم 166 الكا", buyPrice: "0.63$", wholesalePrice: "0.78$", image: "IMG-صحن بلاستيك 22 الكا.jpg", hidden: false },
+      { id: 71, categoryId: "02", name: "182# علبة مربع ٢كيلو+غطا", buyPrice: "0.47$", wholesalePrice: "0.53$", image: "IMG-علبة مربع 2 كيلو.jpg", hidden: false },
+      { id: 72, categoryId: "02", name: "183# علبة 16س 800غ+غطا", buyPrice: "0.17$", wholesalePrice: "0.20$", image: "IMG-علبة 16س 800.jpg", hidden: false },
+      { id: 73, categoryId: "02", name: "184# علبة 16س 1000غ+غطا", buyPrice: "0.18$", wholesalePrice: "0.21$", image: "IMG-علبة 16س 1000.jpg", hidden: false },
+      { id: 74, categoryId: "02", name: "185# علبة 133 زمزم", buyPrice: "6.17$", wholesalePrice: "7.04$", image: "IMG-علبة سرفيس رباعي 133.jpg", hidden: false },
+      { id: 75, categoryId: "02", name: "186# علبة 134 زمزم", buyPrice: "6.17$", wholesalePrice: "7.04$", image: "IMG-علبة 134.jpg", hidden: false },
+      { id: 1019, categoryId: "02", name: "291# علبة بلاستيك 503 قنواتي", buyPrice: "4.58$", wholesalePrice: "4.90$", image: "IMG-علبة 503.jpg", hidden: false },
+      { id: 1018, categoryId: "02", name: "292# علبة بلاستيك 502 قنواتي", buyPrice: "5.25$", wholesalePrice: "5.88$", image: "IMG-علبه 502.jpg", hidden: false },
+      { id: 1013, categoryId: "02", name: "297# علبة صوص 40+غطا قنواتي", buyPrice: "0.70$", wholesalePrice: "0.90$", image: "IMG-علبة صوص 40.jpg", hidden: false },
       { id: 1011, categoryId: "02", name: "299# علبة صوص 80+غطا بدر", buyPrice: "1.14$", wholesalePrice: "1.42$", image: "IMG-علبة صوص 80.jpg", hidden: false },
 
       // --- 03: فلين ---
@@ -1021,170 +1246,170 @@
       { id: 1001, categoryId: "03", name: "310# فلين همبرغر مسكر الشهباء", buyPrice: "0.92$", wholesalePrice: "1.13$", image: "", hidden: false },
 
       // --- 04: كاسات كرتون+بلاستيك ---
-      { id: 91, categoryId: "04", name: "11# كاسات 150 مل بلاستيك بدر", buyPrice: "0.69$", wholesalePrice: "0.81$", image: "IMG-كاسه 150 بدر.jpg", hidden: false },
-      { id: 92, categoryId: "04", name: "12# كاسات 200 مل بلاستيك بدر", buyPrice: "0.88$", wholesalePrice: "1.06$", image: "IMG-كاسه 200.jpg", hidden: false },
-      { id: 93, categoryId: "04", name: "13# كاسات 300 مل بلاستيك بدر", buyPrice: "1.32$", wholesalePrice: "1.55$", image: "IMG-كاسه 300.jpg", hidden: false },
-      { id: 96, categoryId: "04", name: "16# شلمون 6م شفاف بدر", buyPrice: "0.88$", wholesalePrice: "1.02$", image: "IMG-شيليمون 6م.jpg", hidden: false },
-      { id: 97, categoryId: "04", name: "17# شلمون كوكتيل 8مل طويل ملونبدر", buyPrice: "1.55$", wholesalePrice: "1.76$", image: "IMG-شيليمون كوكتيل.jpg", hidden: false },
-      { id: 123, categoryId: "04", name: "53# كاسات كرتون 9 ملون", buyPrice: "0.65$", wholesalePrice: "0.85$", image: "IMG-كاسه 9 ملون.jpg", hidden: false },
-      { id: 124, categoryId: "04", name: "55# كاسات كرتون 2.5", buyPrice: "0.33$", wholesalePrice: "0.42$", image: "IMG-كاسه 2.5.jpg", hidden: false },
-      { id: 125, categoryId: "04", name: "56# كاسات كرتون 9 اسود", buyPrice: "0.70$", wholesalePrice: "0.85$", image: "IMG-كاسه 9 اسود.jpg", hidden: false },
-      { id: 126, categoryId: "04", name: "57# كاسات كرتون 9 دهبي", buyPrice: "0.80$", wholesalePrice: "0.99$", image: "IMG-كاسه 9 دهبي.jpg", hidden: false },
-      { id: 127, categoryId: "04", name: "58# كاسات كرتون 6.5 ملون", buyPrice: "0.45$", wholesalePrice: "0.60$", image: "IMG-كاسه 6.5 ملون.jpg", hidden: false },
-      { id: 128, categoryId: "04", name: "59# كاسات كرتون 6.5 اسود", buyPrice: "0.47$", wholesalePrice: "0.63$", image: "IMG-كاسه 6.5 اسود.jpg", hidden: false },
-      { id: 129, categoryId: "04", name: "60# كاسات كرتون اندومي 16", buyPrice: "1.17$", wholesalePrice: "1.41$", image: "IMG-كاسه اندومي.jpg", hidden: false },
-      { id: 130, categoryId: "04", name: "62# كاسات كرتون 12", buyPrice: "0.90$", wholesalePrice: "1.16$", image: "IMG-كاسه 12 ملون.jpg", hidden: false },
-      { id: 154, categoryId: "04", name: "87# كاسات كرتون 4 ملون", buyPrice: "0.35$", wholesalePrice: "0.49$", image: "IMG-كاسه 4 ملون.jpg", hidden: false },
-      { id: 61, categoryId: "04", name: "167# كاسات 100مل بلاستيك بدر", buyPrice: "0.52$", wholesalePrice: "0.63$", image: "IMG-كاسه 100.jpg", hidden: false },
-      { id: 66, categoryId: "04", name: "177# كاسات 16 كوكتيل بلاستيك", buyPrice: "2.35$", wholesalePrice: "2.71$", image: "IMG-كاسه كوكتيل 16.jpg", hidden: false },
-      { id: 67, categoryId: "04", name: "178# كاسات 14 كوكتيل بلاستيك", buyPrice: "1.80$", wholesalePrice: "2.11$", image: "IMG-كاسه كوكتيل 14.jpg", hidden: false },
-      { id: 78, categoryId: "04", name: "189# علبة كاسات 411", buyPrice: "0.65$", wholesalePrice: "0.75$", image: "IMG-علبة 411.jpg", hidden: false },
-      { id: 1079, categoryId: "04", name: "208# كاسات كرتون 12+غطا", buyPrice: "1.73$", wholesalePrice: "1.99$", image: "IMG-كاسه 12+غطا.jpg", hidden: false },
-      { id: 1046, categoryId: "04", name: "255# كاسات 250 مل بلاستيك بدر", buyPrice: "1.14$", wholesalePrice: "1.35$", image: "IMG-كاسه 250.jpg", hidden: false },
-      { id: 1045, categoryId: "04", name: "256# كاسات 300 مل+ بلاستيك بدر +غطة", buyPrice: "2.27$", wholesalePrice: "2.52$", image: "IMG-كاسه 300+غطا.jpg", hidden: false },
-      { id: 1044, categoryId: "04", name: "257# كاسات طنجرة", buyPrice: "2.00$", wholesalePrice: "2.35$", image: "IMG-كاسه طنجره.jpg", hidden: false },
-      { id: 1041, categoryId: "04", name: "260# كاسات كرتون 12 اندومي+غطا", buyPrice: "1.64$", wholesalePrice: "1.88$", image: "IMG-كاسه اندومي 12.jpg", hidden: false },
-      { id: 1036, categoryId: "04", name: "267# كاسات 80 مل بلاستيك بدر", buyPrice: "0.49$", wholesalePrice: "0.62$", image: "IMG-كاسه 80 مل.jpg", hidden: false },
-      { id: 1035, categoryId: "04", name: "269# شلمون مغلف", buyPrice: "1.05$", wholesalePrice: "1.20$", image: "IMG-شيليمون مغلف.jpg", hidden: false },
-      { id: 1034, categoryId: "04", name: "270# شلمون قصير", buyPrice: "0.48$", wholesalePrice: "0.56$", image: "IMG-شليمون قصير.jpg", hidden: false },
-      { id: 1015, categoryId: "04", name: "295# علبة كاسة 410", buyPrice: "0.60$", wholesalePrice: "0.70$", image: "IMG-علبه 410.jpg", hidden: false },
-      { id: 1014, categoryId: "04", name: "296# كاسات 150 مل بلاستيك الكا", buyPrice: "0.64$", wholesalePrice: "0.74$", image: "", hidden: true },
+      { id: 91, categoryId: "04", name: "11# كاسات 150 مل بلاستيك بدر", buyPrice: "0.50$", wholesalePrice: "0.56$", image: "IMG-كاسه 150 بدر.jpg", hidden: false },
+      { id: 92, categoryId: "04", name: "12# كاسات 200 مل بلاستيك بدر", buyPrice: "0.78$", wholesalePrice: "0.94$", image: "IMG-كاسه 200.jpg", hidden: false },
+      { id: 93, categoryId: "04", name: "13# كاسات 300 مل بلاستيك بدر", buyPrice: "0.81$", wholesalePrice: "0.99$", image: "IMG-كاسه 300.jpg", hidden: false },
+      { id: 96, categoryId: "04", name: "16# شلمون 6م شفاف بدر", buyPrice: "1.03$", wholesalePrice: "1.20$", image: "IMG-شيليمون 6م.jpg", hidden: false },
+      { id: 97, categoryId: "04", name: "17# شلمون كوكتيل 8مل طويل ملونبدر", buyPrice: "1.03$", wholesalePrice: "1.20$", image: "IMG-شيليمون كوكتيل.jpg", hidden: false },
+      { id: 123, categoryId: "04", name: "53# كاسات كرتون 9 ملون", buyPrice: "0.64$", wholesalePrice: "0.77$", image: "IMG-كاسه 9 ملون.jpg", hidden: false },
+      { id: 124, categoryId: "04", name: "55# كاسات كرتون 2.5", buyPrice: "0.32$", wholesalePrice: "0.39$", image: "IMG-كاسه 2.5.jpg", hidden: false },
+      { id: 125, categoryId: "04", name: "56# كاسات كرتون 9 اسود", buyPrice: "0.73$", wholesalePrice: "0.88$", image: "IMG-كاسه 9 اسود.jpg", hidden: false },
+      { id: 126, categoryId: "04", name: "57# كاسات كرتون 9 دهبي", buyPrice: "0.88$", wholesalePrice: "1.06$", image: "IMG-كاسه 9 دهبي.jpg", hidden: false },
+      { id: 127, categoryId: "04", name: "58# كاسات كرتون 6.5 ملون", buyPrice: "0.42$", wholesalePrice: "0.57$", image: "IMG-كاسه 6.5 ملون.jpg", hidden: false },
+      { id: 128, categoryId: "04", name: "59# كاسات كرتون 6.5 اسود", buyPrice: "0.49$", wholesalePrice: "0.60$", image: "IMG-كاسه 6.5 اسود.jpg", hidden: false },
+      { id: 129, categoryId: "04", name: "60# كاسات كرتون اندومي 16", buyPrice: "1.30$", wholesalePrice: "1.55$", image: "IMG-كاسه اندومي.jpg", hidden: false },
+      { id: 130, categoryId: "04", name: "62# كاسات كرتون 12", buyPrice: "0.70$", wholesalePrice: "0.85$", image: "IMG-كاسه 12 ملون.jpg", hidden: false },
+      { id: 154, categoryId: "04", name: "87# كاسات كرتون 4 ملون", buyPrice: "0.35$", wholesalePrice: "0.42$", image: "IMG-كاسه 4 ملون.jpg", hidden: false },
+      { id: 61, categoryId: "04", name: "167# كاسات 100مل بلاستيك بدر", buyPrice: "0.50$", wholesalePrice: "0.63$", image: "IMG-كاسه 100.jpg", hidden: false },
+      { id: 66, categoryId: "04", name: "177# كاسات 16 كوكتيل بلاستيك", buyPrice: "1.65$", wholesalePrice: "1.90$", image: "IMG-كاسه كوكتيل 16.jpg", hidden: false },
+      { id: 67, categoryId: "04", name: "178# كاسات 14 كوكتيل بلاستيك", buyPrice: "1.55$", wholesalePrice: "1.76$", image: "IMG-كاسه كوكتيل 14.jpg", hidden: false },
+      { id: 78, categoryId: "04", name: "189# علبة كاسات 411", buyPrice: "1.60$", wholesalePrice: "1.80$", image: "IMG-علبة 411.jpg", hidden: false },
+      { id: 1079, categoryId: "04", name: "208# كاسات كرتون 12+غطا", buyPrice: "1.40$", wholesalePrice: "1.60$", image: "IMG-كاسه 12+غطا.jpg", hidden: false },
+      { id: 1046, categoryId: "04", name: "255# كاسات 250 مل بلاستيك بدر", buyPrice: "1.29$", wholesalePrice: "1.56$", image: "IMG-كاسه 250.jpg", hidden: false },
+      { id: 1045, categoryId: "04", name: "256# كاسات 300 مل+ بلاستيك بدر +غطة", buyPrice: "1.58$", wholesalePrice: "1.90$", image: "IMG-كاسه 300+غطا.jpg", hidden: false },
+      { id: 1044, categoryId: "04", name: "257# كاسات طنجرة", buyPrice: "1.31$", wholesalePrice: "1.48$", image: "IMG-كاسه طنجره.jpg", hidden: false },
+      { id: 1041, categoryId: "04", name: "260# كاسات كرتون 12 اندومي+غطا", buyPrice: "1.45$", wholesalePrice: "1.64$", image: "IMG-كاسه اندومي 12.jpg", hidden: false },
+      { id: 1036, categoryId: "04", name: "267# كاسات 80 مل بلاستيك بدر", buyPrice: "0.47$", wholesalePrice: "0.59$", image: "IMG-كاسه 80 مل.jpg", hidden: false },
+      { id: 1035, categoryId: "04", name: "269# شلمون مغلف", buyPrice: "0.36$", wholesalePrice: "0.53$", image: "IMG-شيليمون مغلف.jpg", hidden: false },
+      { id: 1034, categoryId: "04", name: "270# شلمون قصير", buyPrice: "1.00$", wholesalePrice: "1.18$", image: "IMG-شليمون قصير.jpg", hidden: false },
+      { id: 1015, categoryId: "04", name: "295# علبة كاسة 410", buyPrice: "0.65$", wholesalePrice: "0.84$", image: "IMG-علبه 410.jpg", hidden: false },
+      { id: 1014, categoryId: "04", name: "296# كاسات 150 مل بلاستيك الكا", buyPrice: "0.47$", wholesalePrice: "0.59$", image: "", hidden: true },
 
       // --- 05: ورق جميع انواعه ---
-      { id: 118, categoryId: "05", name: "48# قصدير منزلي", buyPrice: "0.95$", wholesalePrice: "1.10$", image: "IMG-قصدير  منزلي.jpg", hidden: false },
-      { id: 119, categoryId: "05", name: "49# صحن كرتون مدور وش 1", buyPrice: "0.33$", wholesalePrice: "0.41$", image: "IMG-صحن كرتون مدور 1.jpg", hidden: false },
-      { id: 120, categoryId: "05", name: "50# صحن كرتون مدور وش 2", buyPrice: "0.58$", wholesalePrice: "0.68$", image: "IMG-صحن كرتون مدور 2.jpg", hidden: false },
-      { id: 121, categoryId: "05", name: "51# صحن كرتون مربع وش 1", buyPrice: "0.38$", wholesalePrice: "0.46$", image: "IMG-صحن كرتون مربع 1.jpg", hidden: false },
-      { id: 122, categoryId: "05", name: "52# صحن كرتون مربع وش 2", buyPrice: "0.55$", wholesalePrice: "0.66$", image: "IMG-صحن كرتون مربع 2.jpg", hidden: false },
-      { id: 147, categoryId: "05", name: "79# ورق زبده point", buyPrice: "1.30$", wholesalePrice: "1.55$", image: "IMG-ورق زبده point.jpg", hidden: false },
-      { id: 23, categoryId: "05", name: "119# رول ورق سادة", buyPrice: "1.50$", wholesalePrice: "1.69$", image: "IMG-رول ورق سادا.jpg", hidden: false },
-      { id: 24, categoryId: "05", name: "120# اكياس ورق", buyPrice: "2.30$", wholesalePrice: "2.68$", image: "IMG-اكياس ورق.jpg", hidden: false },
-      { id: 25, categoryId: "05", name: "121# ورق سندويش", buyPrice: "1.55$", wholesalePrice: "1.76$", image: "IMG-ورق سندويش .jpg", hidden: false },
-      { id: 27, categoryId: "05", name: "126# صحن كرتون اويس", buyPrice: "1.61$", wholesalePrice: "1.80$", image: "IMG-صحن كرتون اويس.jpg", hidden: false },
-      { id: 29, categoryId: "05", name: "128# صحن ورق اويس", buyPrice: "1.45$", wholesalePrice: "1.61$", image: "IMG-صحن ورق برج.jpg", hidden: false },
-      { id: 80, categoryId: "05", name: "192# ورق نايلون الشهبا", buyPrice: "0.75$", wholesalePrice: "0.87$", image: "IMG-نايلو الشهبا ص.jpg", hidden: false },
-      { id: 1078, categoryId: "05", name: "214# صحن ورق عادي", buyPrice: "0.94$", wholesalePrice: "1.10$", image: "IMG-صحن ورق عادي.jpg", hidden: false },
-      { id: 1057, categoryId: "05", name: "244# ورق سندويش مزهر", buyPrice: "1.35$", wholesalePrice: "1.55$", image: "IMG-ورق سندويش مزهر.jpg", hidden: false },
-      { id: 1047, categoryId: "05", name: "254# كرتونة حلو ص", buyPrice: "0.07$", wholesalePrice: "0.09$", image: "IMG-كرتون حلو.jpg", hidden: false },
+      { id: 118, categoryId: "05", name: "48# قصدير منزلي", buyPrice: "0.54$", wholesalePrice: "0.63$", image: "IMG-قصدير  منزلي.jpg", hidden: false },
+      { id: 119, categoryId: "05", name: "49# صحن كرتون مدور وش 1", buyPrice: "2.05$", wholesalePrice: "2.37$", image: "IMG-صحن كرتون مدور 1.jpg", hidden: false },
+      { id: 120, categoryId: "05", name: "50# صحن كرتون مدور وش 2", buyPrice: "2.35$", wholesalePrice: "2.55$", image: "IMG-صحن كرتون مدور 2.jpg", hidden: false },
+      { id: 121, categoryId: "05", name: "51# صحن كرتون مربع وش 1", buyPrice: "1.82$", wholesalePrice: "2.09$", image: "IMG-صحن كرتون مربع 1.jpg", hidden: false },
+      { id: 122, categoryId: "05", name: "52# صحن كرتون مربع وش 2", buyPrice: "2.15$", wholesalePrice: "2.53$", image: "IMG-صحن كرتون مربع 2.jpg", hidden: false },
+      { id: 147, categoryId: "05", name: "79# ورق زبده point", buyPrice: "0.59$", wholesalePrice: "0.67$", image: "IMG-ورق زبده point.jpg", hidden: false },
+      { id: 23, categoryId: "05", name: "119# رول ورق سادة", buyPrice: "1.05$", wholesalePrice: "1.16$", image: "IMG-رول ورق سادا.jpg", hidden: false },
+      { id: 24, categoryId: "05", name: "120# اكياس ورق", buyPrice: "1.05$", wholesalePrice: "1.27$", image: "IMG-اكياس ورق.jpg", hidden: false },
+      { id: 25, categoryId: "05", name: "121# ورق سندويش", buyPrice: "1.60$", wholesalePrice: "1.90$", image: "IMG-ورق سندويش .jpg", hidden: false },
+      { id: 27, categoryId: "05", name: "126# صحن كرتون اويس", buyPrice: "2.10$", wholesalePrice: "2.29$", image: "IMG-صحن كرتون اويس.jpg", hidden: false },
+      { id: 29, categoryId: "05", name: "128# صحن ورق اويس", buyPrice: "6.45$", wholesalePrice: "6.69$", image: "IMG-صحن ورق برج.jpg", hidden: false },
+      { id: 80, categoryId: "05", name: "192# ورق نايلون الشهبا", buyPrice: "1.00$", wholesalePrice: "1.13$", image: "IMG-نايلو الشهبا ص.jpg", hidden: false },
+      { id: 1078, categoryId: "05", name: "214# صحن ورق عادي", buyPrice: "5.56$", wholesalePrice: "6.25$", image: "IMG-صحن ورق عادي.jpg", hidden: false },
+      { id: 1057, categoryId: "05", name: "244# ورق سندويش مزهر", buyPrice: "1.40$", wholesalePrice: "1.61$", image: "IMG-ورق سندويش مزهر.jpg", hidden: false },
+      { id: 1047, categoryId: "05", name: "254# كرتونة حلو ص", buyPrice: "0.07$", wholesalePrice: "0.08$", image: "IMG-كرتون حلو.jpg", hidden: false },
       { id: 1012, categoryId: "05", name: "298# ورق نايلون دمشقية", buyPrice: "0.96$", wholesalePrice: "1.13$", image: "IMG-نايلو دمشقي.jpg", hidden: false },
       { id: 1010, categoryId: "05", name: "301# قصدير سميك", buyPrice: "0.39$", wholesalePrice: "0.50$", image: "IMG-قصدير سميك.jpg", hidden: false },
       { id: 1007, categoryId: "05", name: "304# صحن كرتون نابلسية برج", buyPrice: "1.45$", wholesalePrice: "1.61$", image: "IMG-صحن كرتون نابلسيه.jpg", hidden: false },
       { id: 1006, categoryId: "05", name: "305# رول ورق بطبوع", buyPrice: "1.61$", wholesalePrice: "1.81$", image: "IMG-رول ورق مطبوع.jpg", hidden: false },
 
       // --- 06: لاصق ---
-      { id: 155, categoryId: "06", name: "88# لاسق دلفين 40", buyPrice: "0.22$", wholesalePrice: "0.28$", image: "IMG-لاصق دلفين .jpg", hidden: false },
-      { id: 159, categoryId: "06", name: "95# لاسق اضدير", buyPrice: "1.10$", wholesalePrice: "1.27$", image: "IMG-لاصق اضدير.jpg", hidden: false },
-      { id: 4, categoryId: "06", name: "100# لاصق بنى", buyPrice: "0.31$", wholesalePrice: "0.39$", image: "IMG-لاصق بني.jpg", hidden: false },
-      { id: 5, categoryId: "06", name: "101# لاصق ابيض", buyPrice: "0.31$", wholesalePrice: "0.39$", image: "IMG-لاسق ابيض.jpg", hidden: false },
-      { id: 6, categoryId: "06", name: "102# لاصق ورق", buyPrice: "0.36$", wholesalePrice: "0.42$", image: "IMG-لاصق ورق.jpg", hidden: false },
-      { id: 7, categoryId: "06", name: "103# لاصق دبل شبك", buyPrice: "0.31$", wholesalePrice: "0.39$", image: "IMG-لاصق دبل شبك.jpg", hidden: false },
-      { id: 8, categoryId: "06", name: "104# لاصق دبل سادا", buyPrice: "0.17$", wholesalePrice: "0.23$", image: "IMG-لاصق دبل عادي.jpg", hidden: false },
-      { id: 9, categoryId: "06", name: "105# لاصق مدرسة", buyPrice: "0.09$", wholesalePrice: "0.13$", image: "IMG-لاسق مدرسه.jpg", hidden: false },
-      { id: 15, categoryId: "06", name: "111# لاصق طيارة", buyPrice: "0.35$", wholesalePrice: "0.43$", image: "IMG-لاسق طيارا.jpg", hidden: false },
-      { id: 17, categoryId: "06", name: "113# لاصق عرض", buyPrice: "0.48$", wholesalePrice: "0.56$", image: "IMG-لاصق عرض.jpg", hidden: false },
-      { id: 18, categoryId: "06", name: "114# لاصق شرشطرن ملون", buyPrice: "0.13$", wholesalePrice: "0.17$", image: "IMG-لاصق شرشطون ملون.jpg", hidden: false },
+      { id: 155, categoryId: "06", name: "88# لاسق دلفين 40", buyPrice: "1.21$", wholesalePrice: "1.41$", image: "IMG-لاصق دلفين .jpg", hidden: false },
+      { id: 159, categoryId: "06", name: "95# لاسق اضدير", buyPrice: "1.00$", wholesalePrice: "1.09$", image: "IMG-لاصق اضدير.jpg", hidden: false },
+      { id: 4, categoryId: "06", name: "100# لاصق بنى", buyPrice: "0.44$", wholesalePrice: "0.53$", image: "IMG-لاصق بني.jpg", hidden: false },
+      { id: 5, categoryId: "06", name: "101# لاصق ابيض", buyPrice: "0.68$", wholesalePrice: "0.77$", image: "IMG-لاسق ابيض.jpg", hidden: false },
+      { id: 6, categoryId: "06", name: "102# لاصق ورق", buyPrice: "0.58$", wholesalePrice: "0.70$", image: "IMG-لاصق ورق.jpg", hidden: false },
+      { id: 7, categoryId: "06", name: "103# لاصق دبل شبك", buyPrice: "1.00$", wholesalePrice: "1.13$", image: "IMG-لاصق دبل شبك.jpg", hidden: false },
+      { id: 8, categoryId: "06", name: "104# لاصق دبل سادا", buyPrice: "2.00$", wholesalePrice: "2.25$", image: "IMG-لاصق دبل عادي.jpg", hidden: false },
+      { id: 9, categoryId: "06", name: "105# لاصق مدرسة", buyPrice: "0.16$", wholesalePrice: "0.18$", image: "IMG-لاسق مدرسه.jpg", hidden: false },
+      { id: 15, categoryId: "06", name: "111# لاصق طيارة", buyPrice: "0.36$", wholesalePrice: "0.42$", image: "IMG-لاسق طيارا.jpg", hidden: false },
+      { id: 17, categoryId: "06", name: "113# لاصق عرض", buyPrice: "0.40$", wholesalePrice: "0.53$", image: "IMG-لاصق عرض.jpg", hidden: false },
+      { id: 18, categoryId: "06", name: "114# لاصق شرشطرن ملون", buyPrice: "0.10$", wholesalePrice: "0.12$", image: "IMG-لاصق شرشطون ملون.jpg", hidden: false },
       { id: 1314, categoryId: "06", name: "115# لاسق شرشطون  طعمة", buyPrice: "0.07$", wholesalePrice: "0.08$", image: "", hidden: false },
-      { id: 69, categoryId: "06", name: "180# لاصق صوبيا فضي", buyPrice: "0.55$", wholesalePrice: "0.66$", image: "IMG-لاصق صوبا فضي.jpg", hidden: false },
-      { id: 70, categoryId: "06", name: "181# لاصق صوبيا اسود", buyPrice: "0.55$", wholesalePrice: "0.66$", image: "IMG-لاصق صوبا  اسود.jpg", hidden: false },
-      { id: 82, categoryId: "06", name: "195# لاصق لل ابواب", buyPrice: "0.55$", wholesalePrice: "0.66$", image: "IMG-لاصق لل ابواب.jpg", hidden: false },
-      { id: 1076, categoryId: "06", name: "216# رول لاسق باب 10\\60", buyPrice: "4.69$", wholesalePrice: "5.40$", image: "IMG-رول لاصق باب.jpg", hidden: false },
-      { id: 1075, categoryId: "06", name: "217# رول لاسق بلور", buyPrice: "0.58$", wholesalePrice: "0.69$", image: "IMG-رول لاصق بلور.jpg", hidden: false },
+      { id: 69, categoryId: "06", name: "180# لاصق صوبيا فضي", buyPrice: "1.00$", wholesalePrice: "1.20$", image: "IMG-لاصق صوبا فضي.jpg", hidden: false },
+      { id: 70, categoryId: "06", name: "181# لاصق صوبيا اسود", buyPrice: "1.25$", wholesalePrice: "1.41$", image: "IMG-لاصق صوبا  اسود.jpg", hidden: false },
+      { id: 82, categoryId: "06", name: "195# لاصق لل ابواب", buyPrice: "0.35$", wholesalePrice: "0.49$", image: "IMG-لاصق لل ابواب.jpg", hidden: false },
+      { id: 1076, categoryId: "06", name: "216# رول لاسق باب 10\\60", buyPrice: "0.40$", wholesalePrice: "0.46$", image: "IMG-رول لاصق باب.jpg", hidden: false },
+      { id: 1075, categoryId: "06", name: "217# رول لاسق بلور", buyPrice: "0.33$", wholesalePrice: "0.38$", image: "IMG-رول لاصق بلور.jpg", hidden: false },
 
       // --- 07: مشمع و توابعه ---
-      { id: 100, categoryId: "07", name: "24# رول نورس مفارش صفرة", buyPrice: "0.75$", wholesalePrice: "0.92$", image: "IMG-رول مفارش صفرة نورس ص.jpg", hidden: false },
-      { id: 101, categoryId: "07", name: "25# رول نورس زبالة نص كيلو", buyPrice: "0.94$", wholesalePrice: "1.13$", image: "IMG-رول زباله نص كيلو نورس.jpg", hidden: false },
-      { id: 104, categoryId: "07", name: "29# رول نورس نص كيلو مفارش صفرة", buyPrice: "0.94$", wholesalePrice: "1.13$", image: "", hidden: true },
-      { id: 146, categoryId: "07", name: "78# مفارش صفرة elite", buyPrice: "1.10$", wholesalePrice: "1.34$", image: "IMG-مفارش صفرا elite.jpg", hidden: false },
-      { id: 35, categoryId: "07", name: "134# رول توب ليزري", buyPrice: "1.90$", wholesalePrice: "2.39$", image: "IMG-رول ليزيري .jpg", hidden: false },
-      { id: 36, categoryId: "07", name: "135# مشمع تاني", buyPrice: "1.20$", wholesalePrice: "1.48$", image: "IMG-مشمع ثاني.jpg", hidden: false },
-      { id: 37, categoryId: "07", name: "136# مشمع اول", buyPrice: "1.65$", wholesalePrice: "1.90$", image: "", hidden: true },
-      { id: 38, categoryId: "07", name: "137# 140/90 جلد مزغرف", buyPrice: "0.75$", wholesalePrice: "0.88$", image: "IMG-جلد 90.140.jpg", hidden: false },
-      { id: 39, categoryId: "07", name: "138# جلد مدور صغير", buyPrice: "0.75$", wholesalePrice: "0.88$", image: "IMG-جلد مدور.jpg", hidden: false },
-      { id: 40, categoryId: "07", name: "139# رول دالتن مجلتن", buyPrice: "2.20$", wholesalePrice: "2.54$", image: "IMG-رول مجلتن.jpg", hidden: false },
-      { id: 41, categoryId: "07", name: "140# مربع ليزري جلد 140/140", buyPrice: "0.85$", wholesalePrice: "1.06$", image: "IMG-جلد 140.140.jpg", hidden: false },
-      { id: 42, categoryId: "07", name: "141# رول طويل ليزري سادة", buyPrice: "0.73$", wholesalePrice: "0.85$", image: "IMG-رول ط ليزري ساده.jpg", hidden: false },
-      { id: 43, categoryId: "07", name: "142# رول طويل كريستال", buyPrice: "0.95$", wholesalePrice: "1.13$", image: "IMG-رول ط كريستال.jpg", hidden: false },
-      { id: 44, categoryId: "07", name: "143# رول طويل ليزري ملون", buyPrice: "0.81$", wholesalePrice: "0.94$", image: "IMG-رول ط ليزري ملون.jpg", hidden: false },
-      { id: 45, categoryId: "07", name: "144# مفرش صواني", buyPrice: "0.35$", wholesalePrice: "0.42$", image: "IMG-مفرش صواني.jpg", hidden: false },
-      { id: 46, categoryId: "07", name: "145# رول طويل مرخم", buyPrice: "1.00$", wholesalePrice: "1.15$", image: "IMG-رول ط ليزري مرغم.jpg", hidden: false },
-      { id: 49, categoryId: "07", name: "154# رول نايلون مطري ٢م", buyPrice: "2.00$", wholesalePrice: "2.46$", image: "IMG-رول نايلو 2م.jpg", hidden: false },
-      { id: 50, categoryId: "07", name: "155# رول نايلون مطري ٥م", buyPrice: "1.78$", wholesalePrice: "2.11$", image: "IMG-رول نايلو 5م.jpg", hidden: false },
+      { id: 100, categoryId: "07", name: "24# رول نورس مفارش صفرة", buyPrice: "0.46$", wholesalePrice: "0.56$", image: "IMG-رول مفارش صفرة نورس ص.jpg", hidden: false },
+      { id: 101, categoryId: "07", name: "25# رول نورس زبالة نص كيلو", buyPrice: "1.08$", wholesalePrice: "1.23$", image: "IMG-رول زباله نص كيلو نورس.jpg", hidden: false },
+      { id: 104, categoryId: "07", name: "29# رول نورس نص كيلو مفارش صفرة", buyPrice: "1.20$", wholesalePrice: "1.41$", image: "", hidden: true },
+      { id: 146, categoryId: "07", name: "78# مفارش صفرة elite", buyPrice: "0.33$", wholesalePrice: "0.39$", image: "IMG-مفارش صفرا elite.jpg", hidden: false },
+      { id: 35, categoryId: "07", name: "134# رول توب ليزري", buyPrice: "0.50$", wholesalePrice: "0.56$", image: "IMG-رول ليزيري .jpg", hidden: false },
+      { id: 36, categoryId: "07", name: "135# مشمع تاني", buyPrice: "1.10$", wholesalePrice: "1.23$", image: "IMG-مشمع ثاني.jpg", hidden: false },
+      { id: 37, categoryId: "07", name: "136# مشمع اول", buyPrice: "1.35$", wholesalePrice: "1.48$", image: "", hidden: true },
+      { id: 38, categoryId: "07", name: "137# 140/90 جلد مزغرف", buyPrice: "1.35$", wholesalePrice: "1.58$", image: "IMG-جلد 90.140.jpg", hidden: false },
+      { id: 39, categoryId: "07", name: "138# جلد مدور صغير", buyPrice: "1.20$", wholesalePrice: "1.34$", image: "IMG-جلد مدور.jpg", hidden: false },
+      { id: 40, categoryId: "07", name: "139# رول دالتن مجلتن", buyPrice: "0.55$", wholesalePrice: "0.63$", image: "IMG-رول مجلتن.jpg", hidden: false },
+      { id: 41, categoryId: "07", name: "140# مربع ليزري جلد 140/140", buyPrice: "2.20$", wholesalePrice: "2.46$", image: "IMG-جلد 140.140.jpg", hidden: false },
+      { id: 42, categoryId: "07", name: "141# رول طويل ليزري سادة", buyPrice: "1.25$", wholesalePrice: "1.34$", image: "IMG-رول ط ليزري ساده.jpg", hidden: false },
+      { id: 43, categoryId: "07", name: "142# رول طويل كريستال", buyPrice: "1.50$", wholesalePrice: "1.65$", image: "IMG-رول ط كريستال.jpg", hidden: false },
+      { id: 44, categoryId: "07", name: "143# رول طويل ليزري ملون", buyPrice: "1.35$", wholesalePrice: "1.48$", image: "IMG-رول ط ليزري ملون.jpg", hidden: false },
+      { id: 45, categoryId: "07", name: "144# مفرش صواني", buyPrice: "0.50$", wholesalePrice: "0.56$", image: "IMG-مفرش صواني.jpg", hidden: false },
+      { id: 46, categoryId: "07", name: "145# رول طويل مرخم", buyPrice: "1.35$", wholesalePrice: "1.48$", image: "IMG-رول ط ليزري مرغم.jpg", hidden: false },
+      { id: 49, categoryId: "07", name: "154# رول نايلون مطري ٢م", buyPrice: "0.59$", wholesalePrice: "0.77$", image: "IMG-رول نايلو 2م.jpg", hidden: false },
+      { id: 50, categoryId: "07", name: "155# رول نايلون مطري ٥م", buyPrice: "1.43$", wholesalePrice: "1.76$", image: "IMG-رول نايلو 5م.jpg", hidden: false },
       { id: 1315, categoryId: "07", name: "262# رول مفارش صفرة الجميل ص", buyPrice: "0.32$", wholesalePrice: "0.43$", image: "", hidden: false },
-      { id: 1039, categoryId: "07", name: "263# رول مفارش صفرة الجميل", buyPrice: "0.81$", wholesalePrice: "0.94$", image: "IMG-رول مفارش الجميل ك.jpg", hidden: false },
+      { id: 1039, categoryId: "07", name: "263# رول مفارش صفرة الجميل", buyPrice: "1.05$", wholesalePrice: "1.22$", image: "IMG-رول مفارش الجميل ك.jpg", hidden: false },
 
       // --- 08: معالق+شووك ---
-      { id: 109, categoryId: "08", name: "36# معالق شفاف ك", buyPrice: "1.65$", wholesalePrice: "1.90$", image: "IMG-معالق شفاف ك.jpg", hidden: false },
-      { id: 1308, categoryId: "08", name: "37# معالق ص", buyPrice: "0.83$", wholesalePrice: "0.95$", image: "IMG-معالق شفاف ص.jpg", hidden: false },
-      { id: 110, categoryId: "08", name: "38# شواك ك", buyPrice: "1.65$", wholesalePrice: "1.90$", image: "IMG-شواك شفاف ك.jpg", hidden: false },
-      { id: 1309, categoryId: "08", name: "39# شواك ص", buyPrice: "0.83$", wholesalePrice: "0.95$", image: "IMG-شواك شفاف ص.jpg", hidden: false },
-      { id: 111, categoryId: "08", name: "40# معالق اكل اسود", buyPrice: "1.80$", wholesalePrice: "2.11$", image: "IMG-معالق اكل اسود.jpg", hidden: false },
-      { id: 1310, categoryId: "08", name: "41# معالق حلو اسود", buyPrice: "0.80$", wholesalePrice: "0.94$", image: "IMG-معالق حلو اسود.jpg", hidden: false },
-      { id: 112, categoryId: "08", name: "42# شواك اسود", buyPrice: "1.80$", wholesalePrice: "2.11$", image: "IMG-شواك اسود.jpg", hidden: false },
-      { id: 113, categoryId: "08", name: "43# عود تحريك خشب", buyPrice: "0.52$", wholesalePrice: "0.60$", image: "IMG-اعواد تحريك.jpg", hidden: false },
-      { id: 1311, categoryId: "08", name: "231# شواك بطاطا", buyPrice: "0.37$", wholesalePrice: "0.42$", image: "IMG-شوك بطاطا.jpg", hidden: false },
+      { id: 109, categoryId: "08", name: "36# معالق شفاف ك", buyPrice: "1.00$", wholesalePrice: "1.13$", image: "IMG-معالق شفاف ك.jpg", hidden: false },
+      { id: 1308, categoryId: "08", name: "37# معالق ص", buyPrice: "0.70$", wholesalePrice: "0.85$", image: "IMG-معالق شفاف ص.jpg", hidden: false },
+      { id: 110, categoryId: "08", name: "38# شواك ك", buyPrice: "1.00$", wholesalePrice: "1.13$", image: "IMG-شواك شفاف ك.jpg", hidden: false },
+      { id: 1309, categoryId: "08", name: "39# شواك ص", buyPrice: "0.70$", wholesalePrice: "0.85$", image: "IMG-شواك شفاف ص.jpg", hidden: false },
+      { id: 111, categoryId: "08", name: "40# معالق اكل اسود", buyPrice: "1.86$", wholesalePrice: "2.11$", image: "IMG-معالق اكل اسود.jpg", hidden: false },
+      { id: 1310, categoryId: "08", name: "41# معالق حلو اسود", buyPrice: "1.85$", wholesalePrice: "2.11$", image: "IMG-معالق حلو اسود.jpg", hidden: false },
+      { id: 112, categoryId: "08", name: "42# شواك اسود", buyPrice: "1.85$", wholesalePrice: "2.11$", image: "IMG-شواك اسود.jpg", hidden: false },
+      { id: 113, categoryId: "08", name: "43# عود تحريك خشب", buyPrice: "0.54$", wholesalePrice: "0.70$", image: "IMG-اعواد تحريك.jpg", hidden: false },
+      { id: 1311, categoryId: "08", name: "231# شواك بطاطا", buyPrice: "3.03$", wholesalePrice: "3.82$", image: "", hidden: false },
 
       // --- 09: مستلزمات بيت ---
-      { id: 11, categoryId: "09", name: "107# ملاقط غسيل بلاستيك طيارة", buyPrice: "0.51$", wholesalePrice: "0.63$", image: "IMG-ملقت بلاستيك.jpg", hidden: false },
-      { id: 12, categoryId: "09", name: "108# ملاقط غسيل خشب طيارة", buyPrice: "0.31$", wholesalePrice: "0.39$", image: "IMG-ملقت خشب.jpg", hidden: false },
-      { id: 14, categoryId: "09", name: "110# جلي X Lكفوف", buyPrice: "0.49$", wholesalePrice: "0.60$", image: "IMG-كفوف جلي ط2.jpg", hidden: false },
-      { id: 21, categoryId: "09", name: "117# كفوف جلي ماليزي", buyPrice: "0.91$", wholesalePrice: "1.06$", image: "IMG-كفوف جلي ماليزي.jpg", hidden: false },
-      { id: 30, categoryId: "09", name: "129# مسكات كف", buyPrice: "0.75$", wholesalePrice: "0.92$", image: "IMG-مسكات كف.jpg", hidden: false },
-      { id: 31, categoryId: "09", name: "130# مسكات بشكير", buyPrice: "0.42$", wholesalePrice: "0.53$", image: "IMG-مسكات بشكير.jpg", hidden: false },
-      { id: 32, categoryId: "09", name: "131# مريول مطببع", buyPrice: "1.00$", wholesalePrice: "1.20$", image: "IMG-مريول مطبوع.jpg", hidden: false },
-      { id: 33, categoryId: "09", name: "132# رف براد", buyPrice: "0.70$", wholesalePrice: "0.85$", image: "IMG-رف براد.jpg", hidden: false },
-      { id: 48, categoryId: "09", name: "146# مريول بشكير", buyPrice: "1.20$", wholesalePrice: "1.39$", image: "IMG-مريول بشكير.jpg", hidden: false },
-      { id: 59, categoryId: "09", name: "165# مساحه قطن ريم", buyPrice: "1.15$", wholesalePrice: "1.34$", image: "IMG-مساحه قطن ريم.jpg", hidden: false },
-      { id: 1074, categoryId: "09", name: "218# دعسة مصري ص", buyPrice: "0.94$", wholesalePrice: "1.11$", image: "IMG-دعسه مصري ص.jpg", hidden: false },
-      { id: 1073, categoryId: "09", name: "219# دعسة مصري ك", buyPrice: "1.64$", wholesalePrice: "1.88$", image: "IMG-دعسه مصري ك.jpg", hidden: false },
-      { id: 1072, categoryId: "09", name: "220# برادي حمام", buyPrice: "1.88$", wholesalePrice: "2.15$", image: "IMG-برداي حمام.jpg", hidden: false },
-      { id: 1071, categoryId: "09", name: "221# دعسة سيليكون", buyPrice: "1.30$", wholesalePrice: "1.46$", image: "IMG-دعسه سيليكون.jpg", hidden: false },
-      { id: 1070, categoryId: "09", name: "222# دعسة كاوشوك خفيف", buyPrice: "0.85$", wholesalePrice: "1.04$", image: "IMG-دعسه كاوشوك خفيف.jpg", hidden: false },
-      { id: 1069, categoryId: "09", name: "223# دعسة طقم مطبخ", buyPrice: "2.50$", wholesalePrice: "2.99$", image: "IMG-دعسه طقم.jpg", hidden: false },
-      { id: 1058, categoryId: "09", name: "238# مريول مطبع ثاني", buyPrice: "0.70$", wholesalePrice: "0.83$", image: "IMG-مريول مطبع ثاني.jpg", hidden: false },
-      { id: 1055, categoryId: "09", name: "246# تعلوقه عاروس", buyPrice: "0.81$", wholesalePrice: "0.94$", image: "IMG-تعلوقا عاروس.jpg", hidden: false },
-      { id: 1054, categoryId: "09", name: "247# تعلوقه اسيل بروبلين", buyPrice: "0.52$", wholesalePrice: "0.63$", image: "IMG-تعلوقة اسيل بروبلين.jpg", hidden: false },
-      { id: 1053, categoryId: "09", name: "248# تعلوقه اسيل كريستال", buyPrice: "0.78$", wholesalePrice: "0.90$", image: "IMG-تعلوقه كريستال.jpg", hidden: false },
-      { id: 1052, categoryId: "09", name: "249# لمامة مجوزة هاتف", buyPrice: "2.00$", wholesalePrice: "2.35$", image: "IMG-لمامه مجوزه هاتف.jpg", hidden: false },
-      { id: 1051, categoryId: "09", name: "250# لمامة مجوزة تركي", buyPrice: "1.95$", wholesalePrice: "2.28$", image: "IMG-لمامه مجوزه تركي.jpg", hidden: false },
-      { id: 1050, categoryId: "09", name: "251# لمامة فردي", buyPrice: "1.00$", wholesalePrice: "1.18$", image: "IMG-لمامه فردي.jpg", hidden: false },
-      { id: 1049, categoryId: "09", name: "252# سكينة شامي", buyPrice: "0.55$", wholesalePrice: "0.66$", image: "IMG-سكين شامي.jpg", hidden: false },
-      { id: 1033, categoryId: "09", name: "271# مساحة قطن صيني", buyPrice: "0.65$", wholesalePrice: "0.77$", image: "IMG-مساحه قطن صيني.jpg", hidden: false },
-      { id: 1032, categoryId: "09", name: "272# التيكو", buyPrice: "0.14$", wholesalePrice: "0.18$", image: "IMG-التيكو.jpg", hidden: false },
-      { id: 1031, categoryId: "09", name: "273# مساحة فيلتا ثلاثي", buyPrice: "1.46$", wholesalePrice: "1.69$", image: "IMG-مساحه فيلتا ثلاثي.jpg", hidden: false },
-      { id: 1030, categoryId: "09", name: "274# مساحة فيلتا مفردة", buyPrice: "1.06$", wholesalePrice: "1.20$", image: "IMG-مساحه فيلتا مفرده.jpg", hidden: false },
+      { id: 11, categoryId: "09", name: "107# ملاقط غسيل بلاستيك طيارة", buyPrice: "0.33$", wholesalePrice: "0.39$", image: "IMG-ملقت بلاستيك.jpg", hidden: false },
+      { id: 12, categoryId: "09", name: "108# ملاقط غسيل خشب طيارة", buyPrice: "0.33$", wholesalePrice: "0.39$", image: "IMG-ملقت خشب.jpg", hidden: false },
+      { id: 14, categoryId: "09", name: "110# جلي X Lكفوف", buyPrice: "0.42$", wholesalePrice: "0.48$", image: "IMG-كفوف جلي ط2.jpg", hidden: false },
+      { id: 21, categoryId: "09", name: "117# كفوف جلي ماليزي", buyPrice: "0.42$", wholesalePrice: "0.49$", image: "IMG-كفوف جلي ماليزي.jpg", hidden: false },
+      { id: 30, categoryId: "09", name: "129# مسكات كف", buyPrice: "0.50$", wholesalePrice: "0.55$", image: "IMG-مسكات كف.jpg", hidden: false },
+      { id: 31, categoryId: "09", name: "130# مسكات بشكير", buyPrice: "0.27$", wholesalePrice: "0.32$", image: "IMG-مسكات بشكير.jpg", hidden: false },
+      { id: 32, categoryId: "09", name: "131# مريول مطببع", buyPrice: "0.63$", wholesalePrice: "0.70$", image: "IMG-مريول مطبوع.jpg", hidden: false },
+      { id: 33, categoryId: "09", name: "132# رف براد", buyPrice: "1.40$", wholesalePrice: "1.55$", image: "IMG-رف براد.jpg", hidden: false },
+      { id: 48, categoryId: "09", name: "146# مريول بشكير", buyPrice: "1.46$", wholesalePrice: "1.62$", image: "IMG-مريول بشكير.jpg", hidden: false },
+      { id: 59, categoryId: "09", name: "165# مساحه قطن ريم", buyPrice: "0.22$", wholesalePrice: "0.26$", image: "IMG-مساحه قطن ريم.jpg", hidden: false },
+      { id: 1074, categoryId: "09", name: "218# دعسة مصري ص", buyPrice: "1.50$", wholesalePrice: "1.67$", image: "IMG-دعسه مصري ص.jpg", hidden: false },
+      { id: 1073, categoryId: "09", name: "219# دعسة مصري ك", buyPrice: "2.50$", wholesalePrice: "2.78$", image: "IMG-دعسه مصري ك.jpg", hidden: false },
+      { id: 1072, categoryId: "09", name: "220# برادي حمام", buyPrice: "5.00$", wholesalePrice: "5.42$", image: "IMG-برداي حمام.jpg", hidden: false },
+      { id: 1071, categoryId: "09", name: "221# دعسة سيليكون", buyPrice: "1.80$", wholesalePrice: "2.01$", image: "IMG-دعسه سيليكون.jpg", hidden: false },
+      { id: 1070, categoryId: "09", name: "222# دعسة كاوشوك خفيف", buyPrice: "1.50$", wholesalePrice: "1.67$", image: "IMG-دعسه كاوشوك خفيف.jpg", hidden: false },
+      { id: 1069, categoryId: "09", name: "223# دعسة طقم مطبخ", buyPrice: "4.00$", wholesalePrice: "4.34$", image: "IMG-دعسه طقم.jpg", hidden: false },
+      { id: 1058, categoryId: "09", name: "238# مريول مطبع ثاني", buyPrice: "0.54$", wholesalePrice: "0.58$", image: "IMG-مريول مطبع ثاني.jpg", hidden: false },
+      { id: 1055, categoryId: "09", name: "246# تعلوقه عاروس", buyPrice: "0.82$", wholesalePrice: "0.96$", image: "IMG-تعلوقا عاروس.jpg", hidden: false },
+      { id: 1054, categoryId: "09", name: "247# تعلوقه اسيل بروبلين", buyPrice: "0.70$", wholesalePrice: "0.82$", image: "IMG-تعلوقة اسيل بروبلين.jpg", hidden: false },
+      { id: 1053, categoryId: "09", name: "248# تعلوقه اسيل كريستال", buyPrice: "0.70$", wholesalePrice: "0.82$", image: "IMG-تعلوقه كريستال.jpg", hidden: false },
+      { id: 1052, categoryId: "09", name: "249# لمامة مجوزة هاتف", buyPrice: "0.28$", wholesalePrice: "0.38$", image: "IMG-لمامه مجوزه هاتف.jpg", hidden: false },
+      { id: 1051, categoryId: "09", name: "250# لمامة مجوزة تركي", buyPrice: "0.26$", wholesalePrice: "0.34$", image: "IMG-لمامه مجوزه تركي.jpg", hidden: false },
+      { id: 1050, categoryId: "09", name: "251# لمامة فردي", buyPrice: "0.14$", wholesalePrice: "0.20$", image: "IMG-لمامه فردي.jpg", hidden: false },
+      { id: 1049, categoryId: "09", name: "252# سكينة شامي", buyPrice: "0.45$", wholesalePrice: "0.58$", image: "IMG-سكين شامي.jpg", hidden: false },
+      { id: 1033, categoryId: "09", name: "271# مساحة قطن صيني", buyPrice: "0.36$", wholesalePrice: "0.46$", image: "IMG-مساحه قطن صيني.jpg", hidden: false },
+      { id: 1032, categoryId: "09", name: "272# التيكو", buyPrice: "0.08$", wholesalePrice: "0.11$", image: "IMG-التيكو.jpg", hidden: false },
+      { id: 1031, categoryId: "09", name: "273# مساحة فيلتا ثلاثي", buyPrice: "2.00$", wholesalePrice: "2.30$", image: "IMG-مساحه فيلتا ثلاثي.jpg", hidden: false },
+      { id: 1030, categoryId: "09", name: "274# مساحة فيلتا مفردة", buyPrice: "1.20$", wholesalePrice: "1.38$", image: "IMG-مساحه فيلتا مفرده.jpg", hidden: false },
 
       // --- 10: منوعات أخرى ---
-      { id: 107, categoryId: "10", name: "32# ستريش", buyPrice: "1.65$", wholesalePrice: "1.90$", image: "IMG-ستريش.jpg", hidden: false },
+      { id: 107, categoryId: "10", name: "32# ستريش", buyPrice: "3.58$", wholesalePrice: "4.23$", image: "IMG-ستريش.jpg", hidden: false },
       { id: 108, categoryId: "9", name: "33# كفوف اسود", buyPrice: "3.08$", wholesalePrice: "3.59$", image: "", hidden: false },
-      { id: 114, categoryId: "10", name: "44# كلينك", buyPrice: "2.15$", wholesalePrice: "2.46$", image: "IMG-كلينك.jpg", hidden: false },
-      { id: 13, categoryId: "10", name: "109# شريط ترطيبط ملون", buyPrice: "0.52$", wholesalePrice: "0.63$", image: "IMG-شريط طربيت.jpg", hidden: false },
-      { id: 20, categoryId: "10", name: "116# اعواد شيش خشب", buyPrice: "0.33$", wholesalePrice: "0.42$", image: "IMG-اعواد خشب شيش.jpg", hidden: false },
-      { id: 63, categoryId: "10", name: "174# رول كاشير", buyPrice: "0.37$", wholesalePrice: "0.44$", image: "IMG-رول كاشير.jpg", hidden: false },
-      { id: 64, categoryId: "10", name: "175# حبال ربط ص", buyPrice: "0.30$", wholesalePrice: "0.37$", image: "IMG-حبل طربيت ص.jpg", hidden: false },
-      { id: 65, categoryId: "10", name: "176# حبال ربط ك", buyPrice: "0.60$", wholesalePrice: "0.70$", image: "IMG-حبل طربيت ك.jpg", hidden: false },
-      { id: 77, categoryId: "9", name: "188# كفوف شفافة", buyPrice: "0.24$", wholesalePrice: "0.32$", image: "IMG-كفوف شفاف.jpg", hidden: false },
-      { id: 1060, categoryId: "9", name: "232# كفوف مغلف", buyPrice: "0.43$", wholesalePrice: "0.52$", image: "", hidden: false },
-      { id: 1038, categoryId: "10", name: "265# اعواد خشب اسنان ص", buyPrice: "0.33$", wholesalePrice: "0.42$", image: "IMG-اعواد خشب اسنان.jpg", hidden: false },
+      { id: 114, categoryId: "10", name: "44# كلينك", buyPrice: "2.50$", wholesalePrice: "2.82$", image: "IMG-كلينك.jpg", hidden: false },
+      { id: 13, categoryId: "10", name: "109# شريط ترطيبط ملون", buyPrice: "0.30$", wholesalePrice: "0.38$", image: "IMG-شريط طربيت.jpg", hidden: false },
+      { id: 20, categoryId: "10", name: "116# اعواد شيش خشب", buyPrice: "0.25$", wholesalePrice: "0.32$", image: "IMG-اعواد خشب شيش.jpg", hidden: false },
+      { id: 63, categoryId: "10", name: "174# رول كاشير", buyPrice: "0.70$", wholesalePrice: "0.85$", image: "IMG-رول كاشير.jpg", hidden: false },
+      { id: 64, categoryId: "10", name: "175# حبال ربط ص", buyPrice: "0.14$", wholesalePrice: "0.21$", image: "IMG-حبل طربيت ص.jpg", hidden: false },
+      { id: 65, categoryId: "10", name: "176# حبال ربط ك", buyPrice: "1.17$", wholesalePrice: "1.41$", image: "IMG-حبل طربيت ك.jpg", hidden: false },
+      { id: 77, categoryId: "9", name: "188# كفوف شفافة", buyPrice: "0.20$", wholesalePrice: "0.25$", image: "IMG-كفوف شفاف.jpg", hidden: false },
+      { id: 1060, categoryId: "9", name: "232# كفوف مغلف", buyPrice: "2.50$", wholesalePrice: "2.78$", image: "", hidden: false },
+      { id: 1038, categoryId: "10", name: "265# اعواد خشب اسنان ص", buyPrice: "0.53$", wholesalePrice: "0.66$", image: "IMG-اعواد خشب اسنان.jpg", hidden: false },
 
       // --- 11: مطربان +قناني ---
-      { id: 1068, categoryId: "11", name: "224# مرطبان ك10", buyPrice: "0.37$", wholesalePrice: "0.43$", image: "IMG-مرطبان 10.jpg", hidden: false },
-      { id: 1067, categoryId: "11", name: "225# مرطبان ك7", buyPrice: "0.27$", wholesalePrice: "0.33$", image: "IMG-مرطبان 7.jpg", hidden: false },
-      { id: 1066, categoryId: "11", name: "226# مرطبان ك4", buyPrice: "0.23$", wholesalePrice: "0.28$", image: "IMG-مرطبان 4.jpg", hidden: false },
-      { id: 1065, categoryId: "11", name: "227# مرطبان ك2", buyPrice: "0.14$", wholesalePrice: "0.17$", image: "IMG-مرطبان 2.jpg", hidden: false },
-      { id: 1064, categoryId: "11", name: "228# مرطبان ك1.5", buyPrice: "0.12$", wholesalePrice: "0.15$", image: "IMG-مرطبان 1.5.jpg", hidden: false },
-      { id: 1063, categoryId: "11", name: "229# مرطبان ك1", buyPrice: "0.10$", wholesalePrice: "0.13$", image: "IMG-مرطبان 1.jpg", hidden: false },
-      { id: 1062, categoryId: "11", name: "230# مرطبان ك0.5", buyPrice: "0.08$", wholesalePrice: "0.10$", image: "IMG-مرطبان 0.5.jpg", hidden: false },
-      { id: 1043, categoryId: "11", name: "258# مرطبان ك9", buyPrice: "0.33$", wholesalePrice: "0.38$", image: "IMG-مرطبان 9.jpg", hidden: false },
-      { id: 1029, categoryId: "11", name: "275# اناني 5 لتر", buyPrice: "0.28$", wholesalePrice: "0.34$", image: "", hidden: true },
-      { id: 1028, categoryId: "11", name: "276# اناني 4 لتر", buyPrice: "0.24$", wholesalePrice: "0.29$", image: "IMG-انينه 4.jpg", hidden: false },
-      { id: 1027, categoryId: "11", name: "277# اناني 3 لتر", buyPrice: "0.19$", wholesalePrice: "0.24$", image: "IMG-انينه 3.jpg", hidden: false },
-      { id: 1026, categoryId: "11", name: "278# اناني 1 لتر", buyPrice: "0.11$", wholesalePrice: "0.13$", image: "IMG-انينه 1.jpg", hidden: false },
-      { id: 1025, categoryId: "11", name: "285# بيدون 5لتر ز", buyPrice: "0.52$", wholesalePrice: "0.60$", image: "IMG-بيدون 5.jpg", hidden: false },
-      { id: 1024, categoryId: "11", name: "286# بيدون 10لتر ز", buyPrice: "0.75$", wholesalePrice: "0.87$", image: "IMG-بيدون 10.jpg", hidden: false },
-      { id: 1023, categoryId: "11", name: "287# بيدون 20لتر ز", buyPrice: "1.17$", wholesalePrice: "1.39$", image: "IMG-بيدون 20.jpg", hidden: false },
-      { id: 1022, categoryId: "11", name: "288# بيدون 20لتر ع", buyPrice: "0.94$", wholesalePrice: "1.11$", image: "IMG-بيدون 20 ع.jpg", hidden: false },
-      { id: 1021, categoryId: "11", name: "289# بيدون 25لتر ز", buyPrice: "1.46$", wholesalePrice: "1.74$", image: "IMG-بيدون 25.jpg", hidden: false },
-      { id: 1020, categoryId: "11", name: "290# بيدون دبية", buyPrice: "1.52$", wholesalePrice: "1.78$", image: "IMG-بيدون دبيه.jpg", hidden: false },
+      { id: 1068, categoryId: "11", name: "224# مرطبان ك10", buyPrice: "0.82$", wholesalePrice: "0.88$", image: "IMG-مرطبان 10.jpg", hidden: false },
+      { id: 1067, categoryId: "11", name: "225# مرطبان ك7", buyPrice: "0.50$", wholesalePrice: "0.53$", image: "IMG-مرطبان 7.jpg", hidden: false },
+      { id: 1066, categoryId: "11", name: "226# مرطبان ك4", buyPrice: "0.41$", wholesalePrice: "0.47$", image: "IMG-مرطبان 4.jpg", hidden: false },
+      { id: 1065, categoryId: "11", name: "227# مرطبان ك2", buyPrice: "0.36$", wholesalePrice: "0.42$", image: "IMG-مرطبان 2.jpg", hidden: false },
+      { id: 1064, categoryId: "11", name: "228# مرطبان ك1.5", buyPrice: "0.32$", wholesalePrice: "0.34$", image: "IMG-مرطبان 1.5.jpg", hidden: false },
+      { id: 1063, categoryId: "11", name: "229# مرطبان ك1", buyPrice: "0.25$", wholesalePrice: "0.29$", image: "IMG-مرطبان 1.jpg", hidden: false },
+      { id: 1062, categoryId: "11", name: "230# مرطبان ك0.5", buyPrice: "0.22$", wholesalePrice: "0.23$", image: "IMG-مرطبان 0.5.jpg", hidden: false },
+      { id: 1043, categoryId: "11", name: "258# مرطبان ك9", buyPrice: "0.60$", wholesalePrice: "0.69$", image: "IMG-مرطبان 9.jpg", hidden: false },
+      { id: 1029, categoryId: "11", name: "275# اناني 5 لتر", buyPrice: "0.26$", wholesalePrice: "0.30$", image: "", hidden: true },
+      { id: 1028, categoryId: "11", name: "276# اناني 4 لتر", buyPrice: "0.25$", wholesalePrice: "0.29$", image: "IMG-انينه 4.jpg", hidden: false },
+      { id: 1027, categoryId: "11", name: "277# اناني 3 لتر", buyPrice: "0.25$", wholesalePrice: "0.28$", image: "IMG-انينه 3.jpg", hidden: false },
+      { id: 1026, categoryId: "11", name: "278# اناني 1 لتر", buyPrice: "0.12$", wholesalePrice: "0.13$", image: "IMG-انينه 1.jpg", hidden: false },
+      { id: 1025, categoryId: "11", name: "285# بيدون 5لتر ز", buyPrice: "0.42$", wholesalePrice: "0.53$", image: "IMG-بيدون 5.jpg", hidden: false },
+      { id: 1024, categoryId: "11", name: "286# بيدون 10لتر ز", buyPrice: "0.71$", wholesalePrice: "0.82$", image: "IMG-بيدون 10.jpg", hidden: false },
+      { id: 1023, categoryId: "11", name: "287# بيدون 20لتر ز", buyPrice: "1.19$", wholesalePrice: "1.32$", image: "IMG-بيدون 20.jpg", hidden: false },
+      { id: 1022, categoryId: "11", name: "288# بيدون 20لتر ع", buyPrice: "1.22$", wholesalePrice: "1.32$", image: "IMG-بيدون 20 ع.jpg", hidden: false },
+      { id: 1021, categoryId: "11", name: "289# بيدون 25لتر ز", buyPrice: "1.32$", wholesalePrice: "1.45$", image: "IMG-بيدون 25.jpg", hidden: false },
+      { id: 1020, categoryId: "11", name: "290# بيدون دبية", buyPrice: "1.41$", wholesalePrice: "1.58$", image: "IMG-بيدون دبيه.jpg", hidden: false },
 
       // --- 12: مصاصات ---
       { id: 1301, categoryId: "12", name: "311# مصاصة عادي", buyPrice: "1.55$", wholesalePrice: "1.94$", image: "IMG-مصاصه عادي.jpg", hidden: false },
