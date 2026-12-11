@@ -890,7 +890,7 @@
     let showPrices = false; // حالة إظهار أو إخفاء الأسعار (تُقفل تلقائياً عند الإخفاء)
 
     // ==========================================
-    // 2. قائمة الأقسام (11 قسم رئيسي بالترتيب)
+    // 2. قائمة الأقسام (12 قسم رئيسي بالترتيب)
     // ==========================================
     let categories = [
       { id: "01", name: "اكياس", image: "IMG-ك اكياس.jpg" },
@@ -903,7 +903,8 @@
       { id: "08", name: "معالق+شووك", image: "IMG-ك معالق.jpg" },
       { id: "09", name: "مستلزمات بيت", image: "IMG-ك مستلزمات بيت.jpg" },
       { id: "10", name: "منوعات أخرى", image: "IMG-ك منوعات اخره.jpg" },
-      { id: "11", name: "مطربان +قناني", image: "IMG-ك مرطبان.jpg" }
+      { id: "11", name: "مطربان +قناني", image: "IMG-ك مرطبان.jpg" },
+      { id: "12", name: "مصاصات", image: "IMG-ك مصاصات.jpg" }
     ];
 
     // ==========================================
@@ -1163,7 +1164,16 @@
       { id: 1023, categoryId: "11", name: "287# بيدون 20لتر ز", price: "", image: "IMG-بيدون 20.jpg", hidden: false },
       { id: 1022, categoryId: "11", name: "288# بيدون 20لتر ع", price: "", image: "IMG-بيدون 20 ع.jpg", hidden: false },
       { id: 1021, categoryId: "11", name: "289# بيدون 25لتر ز", price: "", image: "IMG-بيدون 25.jpg", hidden: false },
-      { id: 1020, categoryId: "11", name: "290# بيدون دبية", price: "", image: "IMG-بيدون دبيه.jpg", hidden: false }
+      { id: 1020, categoryId: "11", name: "290# بيدون دبية", price: "", image: "IMG-بيدون دبيه.jpg", hidden: false },
+
+      // --- 12: مصاصات ---
+      { id: 1301, categoryId: "12", name: "311# مصاصة عادي", price: "", image: "", hidden: false },
+      { id: 1302, categoryId: "12", name: "312# مصاصة نحاس", price: "", image: "", hidden: false },
+      { id: 1303, categoryId: "12", name: "313# مصاصة دهبي", price: "", image: "", hidden: false },
+      { id: 1304, categoryId: "12", name: "314# مصاصة امين", price: "", image: "", hidden: false },
+      { id: 1305, categoryId: "12", name: "315# مصاصة فك", price: "", image: "", hidden: false },
+      { id: 1306, categoryId: "12", name: "316# مصاصة تاج", price: "", image: "", hidden: false },
+      { id: 1307, categoryId: "12", name: "317# مصاصة 7مل", price: "", image: "", hidden: false }
     ];
 
     let activeCategory = null;
@@ -1545,4 +1555,4 @@
     renderCategories();
   </script>
 </body>
-</html> 
+</html>
