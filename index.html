@@ -43,7 +43,7 @@
       color: var(--text-main);
       padding-top: 86px;
       padding-bottom: 0;
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -167,7 +167,7 @@
     .container {
       max-width: 960px;
       width: 100%;
-      margin: 20px auto 40px;
+      margin: 20px auto 32px;
       padding: 0 16px;
       flex: 1;
     }
@@ -698,13 +698,13 @@
       transform: scale(0.97);
     }
 
-    /* الفوتر (تذييل الصفحة) المستوحى من التصميم المنظم */
+    /* فوتر مدمج ومرتب للهاتف */
     .site-footer {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 2px solid #fdba74;
-      box-shadow: 0 -6px 24px rgba(234, 88, 12, 0.08);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1.5px solid #fdba74;
+      box-shadow: 0 -4px 16px rgba(234, 88, 12, 0.07);
       margin-top: auto;
       color: var(--text-main);
     }
@@ -712,7 +712,7 @@
     .footer-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 28px 18px 20px;
+      padding: 14px 14px 12px;
     }
 
     .footer-top-banner {
@@ -720,115 +720,95 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 20px;
-      margin-bottom: 20px;
+      gap: 6px 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid #fed7aa;
     }
 
     .colorful-center-name {
-      font-size: 1.55rem;
+      font-size: 1.2rem;
       font-weight: 900;
-      background: linear-gradient(90deg, #ea580c 0%, #d97706 45%, #c2410c 75%, #ea580c 100%);
-      background-size: 200% auto;
+      background: linear-gradient(90deg, #ea580c 0%, #d97706 50%, #c2410c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: -0.3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .colorful-center-badge {
-      -webkit-text-fill-color: #ffffff;
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 20px;
-      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+      line-height: 1.2;
     }
 
     .welcome-visit-text {
-      font-size: 1rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: #c2410c;
       background: #fff7ed;
-      border: 1.5px solid #fdba74;
-      padding: 6px 16px;
-      border-radius: 25px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid #fdba74;
+      padding: 3px 10px;
+      border-radius: 16px;
+      line-height: 1.2;
     }
 
     .footer-columns {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      padding-bottom: 20px;
+      gap: 10px 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #f1f5f9;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 680px) {
       .footer-columns {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 8px;
       }
     }
 
     .footer-col-title {
-      font-size: 0.92rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      color: #431407;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: #9a3412;
+      margin-bottom: 3px;
     }
 
     .footer-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.86rem;
+      gap: 3px;
+      font-size: 0.78rem;
       color: #334155;
     }
 
     .footer-list li {
-      line-height: 1.5;
+      line-height: 1.35;
     }
 
-    .footer-link {
-      color: #0f172a;
-      text-decoration: none;
-      font-weight: 700;
-      transition: color 0.2s;
+    .footer-phone-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
     }
 
-    .footer-link:hover {
-      color: var(--primary-dark);
-      text-decoration: underline;
-    }
-
-    .footer-phone-pill {
+    .footer-phone-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       direction: ltr;
       background: #fff7ed;
       border: 1px solid #fed7aa;
-      color: #9a3412;
+      color: #c2410c;
       font-weight: 800;
-      font-size: 0.84rem;
-      padding: 3px 10px;
-      border-radius: 7px;
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 6px;
       text-decoration: none;
-      margin-top: 2px;
+      line-height: 1.25;
     }
 
-    .footer-phone-pill:hover {
-      background: #ffedd5;
+    .footer-phone-link:hover,
+    .footer-phone-link:active {
+      background: var(--primary);
+      color: #ffffff;
       border-color: var(--primary);
     }
 
@@ -837,9 +817,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      font-size: 0.82rem;
+      gap: 6px 12px;
+      padding-top: 8px;
+      font-size: 0.75rem;
       color: #64748b;
     }
 
@@ -848,8 +828,9 @@
       color: #431407;
       background: #fffaf5;
       border: 1px solid #fed7aa;
-      padding: 5px 12px;
-      border-radius: 8px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      line-height: 1.3;
     }
 
     .footer-designer-names {
@@ -1035,52 +1016,40 @@
 
   </div>
 
-  <!-- فوتر نهاية الصفحة -->
+  <!-- فوتر مدمج في نهاية الصفحة -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-top-banner">
-        <div class="colorful-center-name">
-          <span>مركز حارم</span>
-          <span class="colorful-center-badge">نايلون و مستلزمات مطاعم</span>
-        </div>
-        <div class="welcome-visit-text">✨ نتمنى زيارتكم ✨</div>
+        <div class="colorful-center-name">مركز حارم</div>
+        <div class="welcome-visit-text">نتمنى زيارتكم</div>
       </div>
 
       <div class="footer-columns">
-        <!-- العمود الأول: الإدارة وصاحب المركز -->
         <div>
           <div class="footer-col-title">صاحب المركز</div>
           <ul class="footer-list">
-            <li><strong>أبو إسماعيل حمامي</strong></li>
-            <li><strong>عبدالله حمامي</strong></li>
+            <li><strong>أبو إسماعيل حمامي</strong> و <strong>عبدالله حمامي</strong></li>
           </ul>
         </div>
 
-        <!-- العمود الثاني: أرقام التواصل -->
         <div>
-          <div class="footer-col-title">أرقام التواصل</div>
+          <div class="footer-col-title">أرقام التواصل (اتصال)</div>
           <ul class="footer-list">
-            <li>
-              <span>رقم أبو إسماعيل:</span><br>
-              <a href="https://wa.me/963954396861" target="_blank" rel="noopener noreferrer" class="footer-phone-pill">+963 954 396 861</a>
+            <li class="footer-phone-row">
+              <span>أبو إسماعيل:</span>
+              <a href="tel:+963954396861" class="footer-phone-link">📞 +963 954 396 861</a>
             </li>
-            <li>
-              <span>رقم عبدالله:</span><br>
-              <a href="https://wa.me/963997371320" target="_blank" rel="noopener noreferrer" class="footer-phone-pill">+963 997 371 320</a>
+            <li class="footer-phone-row">
+              <span>عبدالله:</span>
+              <a href="tel:+963997371320" class="footer-phone-link">📞 +963 997 371 320</a>
             </li>
           </ul>
         </div>
 
-        <!-- العمود الثالث: عنوان المحل -->
         <div>
           <div class="footer-col-title">عنوان المحل</div>
           <ul class="footer-list">
             <li>دمشق - دويلعا - شارع جورة - جنب صيدلية ابتسام</li>
-            <li>
-              <a href="https://maps.app.goo.gl/JAFzruUymZh5JQwUA" target="_blank" rel="noopener noreferrer" class="footer-link">
-                عرض الموقع على الخريطة ←
-              </a>
-            </li>
           </ul>
         </div>
       </div>
@@ -1089,7 +1058,7 @@
         <div class="footer-designer-box">
           مصمم الصفحة: <span class="footer-designer-names">محمد جنيدي و عبدالله حمامي</span>
         </div>
-        <div>جميع الحقوق محفوظة © مركز حارم</div>
+        <div>© مركز حارم</div>
       </div>
     </div>
   </footer>
